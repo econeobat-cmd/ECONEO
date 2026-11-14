@@ -14,8 +14,8 @@ autorisation_note: Accord confirmé par Yanis (14/11/2026).
 ordre: 2
 accueil: 3
 contexte: Plan de réseaux sous dallage d'un sous-sol, avec séparateur d'hydrocarbures, dessiné personnellement sous AutoCAD pendant le stage, pour le chantier de l'entreprise.
-problematique: "[À FOURNIR par Yanis : la demande du conducteur de travaux.]"
-demarche: "[À FOURNIR par Yanis : les documents de départ et ce qui a été remis.]"
+problematique: Le parking en sous-sol d'un ensemble résidentiel devait collecter ses eaux résiduelles, chargées en hydrocarbures, et les traiter avant rejet. Le réseau sous dallage devait être prêt avant le coulage du radier.
+demarche: "À partir du plan de fondation du sous-sol et du CCTP du gros œuvre : tracé du réseau, des regards et du séparateur (norme EN 858), plans de réservation pour la dalle et les longrines, coordination avec le bureau d'études et les fournisseurs, préparation des commandes. La pose a été faite par l'équipe de chantier. Travail de stage : ce n'est pas une prestation ENB."
 vignette: reseaux_plan-general.png
 images:
   - src: reseaux_plan-general.png

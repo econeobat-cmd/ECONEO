@@ -19,9 +19,9 @@ Ordre : d'abord ce qui bloque la mise en ligne, puis le reste. Mise à jour du 1
 | I12 | Déploiement Apps Script, feuille, dossier Drive | À CONFIGURER | variable `PUBLIC_FORM_ENDPOINT` ; voir `apps-script/README.md` | Mode « non configuré » |
 | I15 | Durée de conservation des demandes | VALIDÉ le 14/11/2026 | 3 ans | — |
 | I17 | Extraits de coffrage sans remplissage jaune | VALIDÉ le 14/11/2026 | Publiés tels quels (exception à la charte assumée) | — |
-| I18 | Textes manquants des fiches projet | À CONFIRMER | `src/content/projets/*/index.md` : `commentaire` (01), `problematique` et `demarche` (02, 03, 04), `annee` (04) | `[À FOURNIR]` gris visibles |
-| I19 | Titre et résumé du mémoire de M1 ; accord de l'encadrant pour les figures | À CONFIRMER / BLOQUANT (figures) | `src/i18n/fr.json` → `expertise.etudes.travaux[0]` | Texte sans figure |
-| I20 | Co-auteurs et encadrants du PFE, accord de publication | À CONFIRMER / BLOQUANT (noms, figures) | `src/i18n/fr.json` → `expertise.etudes.travaux[1].cadre` | Texte sans nom ni figure |
+| I18 | Textes des fiches projet | VALIDÉ le 14/11/2026, sauf le commentaire Gablok (À FOURNIR) | `src/content/projets/maison-adaptation-gablok/index.md` → `commentaire` | `[À FOURNIR]` |
+| I19 | Titre et résumé du mémoire de M1 | VALIDÉ le 14/11/2026 (repris du mémoire) | `src/i18n/fr.json` → `expertise.etudes.travaux[0]` | — |
+| I20 | Co-auteurs et encadrants du PFE | VALIDÉ le 14/11/2026 (noms cités avec l'accord de Yanis) | `src/i18n/fr.json` → `expertise.etudes.travaux[1]` | — |
 
 ## Ne bloque pas la mise en ligne
 

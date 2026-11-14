@@ -212,13 +212,34 @@
     "hors_perimetre": "Je dessine et je modélise ce que vos documents contiennent. Conception architecturale, calcul de structure, études de réseaux, vérification réglementaire, plans certifiés ou bons pour exécution, rendu photoréaliste relèvent d'un architecte, d'un bureau d'études ou d'un ingénieur.",
     "faq_titre": "Questions fréquentes",
     "faq": [
-      { "q": "Quels fichiers puis-je envoyer ?", "r": "PDF, DWG, DXF, scans, photos ou croquis cotés. Pour une maquette Revit, ajoutez les coupes ou les hauteurs d'étage." },
-      { "q": "Mes plans sont manuscrits ou anciens, est-ce possible ?", "r": "Oui, s'il y a des cotes ou une échelle fiable. Sinon, je vous indique ce qui manque avant de commencer." },
-      { "q": "Commander sur Fiverr ou en direct ?", "r": "Les formules standard sont commandables sur Fiverr, avec le paiement et les garanties de la plateforme. Les demandes hors formule passent par un devis direct." },
-      { "q": "Combien de corrections sont prévues ?", "r": "Le nombre de séries de corrections est fixé par la formule ou le devis. Une erreur de ma part est corrigée sans être décomptée." },
-      { "q": "Mes documents restent-ils confidentiels ?", "r": "Ils ne servent qu'à votre demande. Rien n'est publié sans votre accord écrit, et toujours sous forme anonymisée." },
-      { "q": "Dans quels délais ?", "r": "Le délai de chaque formule est indiqué ci-dessus ; pour le sur-mesure, il figure sur le devis." },
-      { "q": "Vérifiez-vous la conformité de mes plans ?", "r": "Non. Le redessin ne modifie pas la conception et ne vaut ni vérification réglementaire ni plan bon pour exécution." }
+      {
+        "q": "Quels fichiers puis-je envoyer ?",
+        "r": "PDF, DWG, DXF, scans, photos ou croquis cotés. Pour une maquette Revit, ajoutez les coupes ou les hauteurs d'étage."
+      },
+      {
+        "q": "Mes plans sont manuscrits ou anciens, est-ce possible ?",
+        "r": "Oui, s'il y a des cotes ou une échelle fiable. Sinon, je vous indique ce qui manque avant de commencer."
+      },
+      {
+        "q": "Commander sur Fiverr ou en direct ?",
+        "r": "Les formules standard sont commandables sur Fiverr, avec le paiement et les garanties de la plateforme. Les demandes hors formule passent par un devis direct."
+      },
+      {
+        "q": "Combien de corrections sont prévues ?",
+        "r": "Le nombre de séries de corrections est fixé par la formule ou le devis. Une erreur de ma part est corrigée sans être décomptée."
+      },
+      {
+        "q": "Mes documents restent-ils confidentiels ?",
+        "r": "Ils ne servent qu'à votre demande. Rien n'est publié sans votre accord écrit, et toujours sous forme anonymisée."
+      },
+      {
+        "q": "Dans quels délais ?",
+        "r": "Le délai de chaque formule est indiqué ci-dessus ; pour le sur-mesure, il figure sur le devis."
+      },
+      {
+        "q": "Vérifiez-vous la conformité de mes plans ?",
+        "r": "Non. Le redessin ne modifie pas la conception et ne vaut ni vérification réglementaire ni plan bon pour exécution."
+      }
     ],
     "faq_statut": "PROVISOIRE : à compléter avec les questions réellement posées (I21)."
   },
@@ -270,10 +291,22 @@
     "parcours": "Je m'appelle Yanis Noël. Je suis en Master 2 Génie civil à l'Université de La Réunion, après un BUT Génie civil Construction durable. J'ai fait trois stages en entreprise générale de bâtiment : un stage ouvrier et deux stages d'assistant conducteur de travaux. Je travaille en français et en anglais, pour La Réunion et à distance pour toute la France.",
     "methode_titre": "Méthode",
     "methode": [
-      { "titre": "Transmission", "texte": "Vous envoyez vos documents et décrivez votre besoin (vues ou niveaux, usage prévu, délai souhaité)." },
-      { "titre": "Lecture et devis", "texte": "Je vérifie l'échelle, les cotes et la lisibilité, je liste les points manquants et je vous adresse une offre écrite." },
-      { "titre": "Production", "texte": "Le travail démarre après votre accord. Les questions qui apparaissent en cours de route vous sont posées par écrit." },
-      { "titre": "Contrôle et livraison", "texte": "Vérification à l'échelle d'impression, puis livraison des fichiers prévus." }
+      {
+        "titre": "Transmission",
+        "texte": "Vous envoyez vos documents et décrivez votre besoin (vues ou niveaux, usage prévu, délai souhaité)."
+      },
+      {
+        "titre": "Lecture et devis",
+        "texte": "Je vérifie l'échelle, les cotes et la lisibilité, je liste les points manquants et je vous adresse une offre écrite."
+      },
+      {
+        "titre": "Production",
+        "texte": "Le travail démarre après votre accord. Les questions qui apparaissent en cours de route vous sont posées par écrit."
+      },
+      {
+        "titre": "Contrôle et livraison",
+        "texte": "Vérification à l'échelle d'impression, puis livraison des fichiers prévus."
+      }
     ],
     "corrections_titre": "Corrections",
     "corrections": "Une erreur de ma part (oubli, mauvaise échelle) est corrigée sans être décomptée. Les ajustements qui restent dans le périmètre convenu sont couverts par les séries de corrections prévues : merci de regrouper vos remarques dans un seul envoi. Toute modification de conception, nouvelle vue ou nouveau document demande votre accord préalable et, si nécessaire, un complément de devis.",
@@ -281,11 +314,26 @@
       "col_demande": "Votre demande",
       "col_traitement": "Traitement",
       "lignes": [
-        ["Erreur de dessin de ma part", "Corrigée, non décomptée"],
-        ["Une cote, un texte ou une ouverture diffère de votre document", "Série de corrections incluse"],
-        ["Ajustement de présentation dans le cadre convenu", "Série de corrections incluse"],
-        ["Nouvelle vue, nouveau niveau, nouveau document", "Accord préalable et, si nécessaire, complément de devis"],
-        ["Déplacer un mur, ajouter une pièce, changer une ouverture", "Modification de conception : dessinée telle que vous la fournissez, après accord"]
+        [
+          "Erreur de dessin de ma part",
+          "Corrigée, non décomptée"
+        ],
+        [
+          "Une cote, un texte ou une ouverture diffère de votre document",
+          "Série de corrections incluse"
+        ],
+        [
+          "Ajustement de présentation dans le cadre convenu",
+          "Série de corrections incluse"
+        ],
+        [
+          "Nouvelle vue, nouveau niveau, nouveau document",
+          "Accord préalable et, si nécessaire, complément de devis"
+        ],
+        [
+          "Déplacer un mur, ajouter une pièce, changer une ouverture",
+          "Modification de conception : dessinée telle que vous la fournissez, après accord"
+        ]
       ]
     },
     "formats_titre": "Formats livrés",
@@ -293,11 +341,26 @@
       "col_format": "Format",
       "col_contenu": "Contenu",
       "lignes": [
-        ["DWG", "Dessin AutoCAD par calques, unités métriques, format AutoCAD 2018 sauf demande contraire"],
-        ["PDF", "Planches à l'échelle, A3 ou A2, avec cartouche ENB selon la formule"],
-        ["RVT", "Maquette Revit native, version 2024"],
-        ["IFC", "Format d'échange ouvert, si prévu"],
-        ["PNG", "Vues 3D exportées de la maquette"]
+        [
+          "DWG",
+          "Dessin AutoCAD par calques, unités métriques, format AutoCAD 2018 sauf demande contraire"
+        ],
+        [
+          "PDF",
+          "Planches à l'échelle, A3 ou A2, avec cartouche ENB selon la formule"
+        ],
+        [
+          "RVT",
+          "Maquette Revit native, version 2024"
+        ],
+        [
+          "IFC",
+          "Format d'échange ouvert, si prévu"
+        ],
+        [
+          "PNG",
+          "Vues 3D exportées de la maquette"
+        ]
       ]
     },
     "engagements_titre": "Engagements",
@@ -306,22 +369,33 @@
       "d2": "Études et recherche",
       "texte": "Pendant mes études, je travaille sur le confort thermique et la performance énergétique des bâtiments en climat tropical. Ces travaux universitaires ne sont pas des prestations commandables ; ils montrent une méthode : simulation sous EnergyPlus, traitement de données en Python, analyse de bases de données de confort.",
       "competences_label": "Compétences",
-      "competences": ["Simulation thermique EnergyPlus", "Traitement de données en Python", "Analyse de bases de données de confort"],
+      "competences": [
+        "Simulation thermique EnergyPlus",
+        "Traitement de données en Python",
+        "Analyse de bases de données de confort"
+      ],
       "travaux": [
         {
           "titre": "Mémoire de Master 1",
           "cadre": "Travail supervisé, laboratoire PIMENT, Université de La Réunion.",
-          "lignes": ["Titre : [À FOURNIR : titre exact]", "Résumé : [À FOURNIR : cinq lignes]"]
+          "lignes": [
+            "Performance énergétique et confort thermique des bâtiments neufs en climat tropical microclimatique à La Réunion (soutenu en juillet 2026).",
+            "La Réunion doit construire de nombreux logements neufs dans des microclimats très contrastés, alors que la RTAA DOM ne distingue que les hauts et les bas. Le mémoire teste si un zonage climatique plus fin oriente des stratégies passives différenciées pour un T4 conforme. Une chaîne de simulation EnergyPlus et Python, reproductible, est appliquée à l'identique sur cinq stations. Il en ressort quatre régimes de confort et une matrice de recommandations constructives par zone."
+          ]
         },
         {
           "titre": "Projet de fin d'études (2026-2027, en cours)",
-          "cadre": "Travail de groupe ; co-auteurs et encadrants : [À FOURNIR].",
-          "lignes": ["Analyse de la base ASHRAE Global Thermal Comfort Database II pour les climats tropicaux."]
+          "cadre": "Travail de groupe avec Nekena Cassy Randriambololona et Lanjaniaina Erick Josua Rakotoarisoa ; encadrement : Maxime Boulinguez (ENSA La Réunion) et Charles Voivret.",
+          "lignes": [
+            "Analyse de la base ASHRAE Global Thermal Comfort Database II pour les climats tropicaux."
+          ]
         },
         {
           "titre": "Offre en développement",
           "cadre": "Non commandable.",
-          "lignes": ["Simulation thermique EnergyPlus."]
+          "lignes": [
+            "Simulation thermique EnergyPlus."
+          ]
         }
       ]
     },
@@ -375,15 +449,30 @@
       "telephone": "Téléphone",
       "profil": "Vous êtes",
       "profil_choix": "Choisissez",
-      "profils": ["Particulier", "Artisan", "Architecte ou maître d'œuvre", "Bureau d'études", "Entreprise", "Autre"],
+      "profils": [
+        "Particulier",
+        "Artisan",
+        "Architecte ou maître d'œuvre",
+        "Bureau d'études",
+        "Entreprise",
+        "Autre"
+      ],
       "volume": "Nombre de niveaux ou de vues",
       "surface": "Surface approximative",
       "surface_aide": "En m²",
       "echeance": "Échéance souhaitée",
       "formats": "Formats attendus",
-      "formats_liste": ["DWG", "PDF", "RVT", "IFC"],
+      "formats_liste": [
+        "DWG",
+        "PDF",
+        "RVT",
+        "IFC"
+      ],
       "langue": "Langue des annotations",
-      "langues": ["Français", "Anglais"],
+      "langues": [
+        "Français",
+        "Anglais"
+      ],
       "canal": "Comment avez-vous connu ENB ?",
       "consentement": "J'accepte que mes informations soient utilisées pour répondre à ma demande.",
       "consentement_lien": "Confidentialité",
