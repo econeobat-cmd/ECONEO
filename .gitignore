@@ -41,10 +41,6 @@ docs/captures/_tmp/
 # Configuration locale de l'outil Claude Code
 .claude/
 
-# Images de projets SANS autorisation écrite confirmée (I16) : présentes en local seulement, jamais dans le dépôt.
-# Retirer la ligne correspondante une fois l'accord écrit archivé (voir docs/INFORMATIONS_MANQUANTES.md).
-src/content/projets/maison-adaptation-gablok/*.png
-src/content/projets/reseaux-sous-dallage/*.png
 
 # Sortie du test d exclusion (jamais publiable)
 .test-production/

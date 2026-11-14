@@ -7,9 +7,9 @@ cadre_detail: Mission client, 2026 (commande passée par Fiverr).
 annee: '2026'
 outils: [AutoCAD]
 statut: Terminé
-# À CONFIRMER (D5, I16) : accord du client déclaré par Yanis (octobre 2026), trace écrite à réunir.
-autorisation: a-confirmer
-autorisation_note: Accord du client déclaré (octobre 2026) ; trace écrite à réunir.
+# VALIDÉ par Yanis le 14/11/2026 : accord du client confirmé.
+autorisation: confirmee
+autorisation_note: Accord confirmé par Yanis (14/11/2026).
 ordre: 1
 accueil: 1
 problematique: Adapter les plans d'une maison conçue en maçonnerie traditionnelle au système constructif Gablok, en conservant cotes, implantations, réservations et évacuations d'origine.
@@ -34,21 +34,21 @@ images:
   - src: gablok_plan-RDC_extrait.png
     legende: Plan gros œuvre du rez-de-chaussée, extrait. Original au 1/50.
     alt: Extrait du plan gros œuvre du rez-de-chaussée, murs selon les épaisseurs du système Gablok, cotes et trame.
-    autorisation: a-confirmer
+    autorisation: confirmee
     note: Anonymisation contrôlée le 25/10/2026 ; bande supérieure recadrée de 40 px.
   - src: gablok_detail-1-1.png
     legende: Détail 1.1, raccord pied de mur extérieur. Original au 1/5. Prescriptions reprises des documents du fournisseur.
     alt: Détail constructif du raccord en pied de mur extérieur, au 1/5.
-    autorisation: a-confirmer
+    autorisation: confirmee
     note: Anonymisation contrôlée, utilisable tel quel.
   - src: gablok_coupe-aa.png
     legende: Coupe générale.
     alt: Coupe générale de la maison adaptée au système Gablok, niveaux et toiture.
-    autorisation: a-confirmer
+    autorisation: confirmee
     note: Anonymisation à recontrôler avant publication.
   - src: gablok_rdc.png
     legende: Plan du rez-de-chaussée.
     alt: Plan du rez-de-chaussée de la maison adaptée au système Gablok, avec cotations et axes.
-    autorisation: a-confirmer
+    autorisation: confirmee
     note: Anonymisation à recontrôler avant publication.
 ---

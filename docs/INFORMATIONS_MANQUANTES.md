@@ -18,7 +18,6 @@ Ordre : d'abord ce qui bloque la mise en ligne, puis le reste.
 | I11 | Compte Cloudflare, widget Turnstile | À CONFIGURER | variable `PUBLIC_TURNSTILE_SITEKEY` ; clé secrète dans les propriétés du script | Clé de test en local |
 | I12 | Déploiement Apps Script, feuille, dossier Drive | À CONFIGURER | variable `PUBLIC_FORM_ENDPOINT` ; voir `apps-script/README.md` | Mode « non configuré » |
 | I15 | Durée de conservation des demandes | À CONFIRMER | `src/data/legal.json` → `confidentialite` → « Durée de conservation » | 3 ans, PROVISOIRE, marqué `[À CONFIRMER]` |
-| I16 | Traces écrites des accords : client Gablok, entreprise du stage | À CONFIRMER | `src/content/projets/maison-adaptation-gablok/index.md` et `reseaux-sous-dallage/index.md` : `autorisation: confirmee` (projet **et** images), puis retirer les lignes correspondantes de `.gitignore` | Projets visibles en local, exclus de la production ; images hors dépôt |
 | I17 | Extraits de coffrage sans remplissage jaune | À CONFIRMER | remplacer les PNG dans `src/content/projets/plans-de-coffrage/` puis passer `autorisation: confirmee` sur chaque image | Images en local seulement ; en production, le projet s'affiche sans visuel |
 | I18 | Textes manquants des fiches projet | À CONFIRMER | `src/content/projets/*/index.md` : `commentaire` (01), `problematique` et `demarche` (02, 03, 04), `annee` (04) | `[À FOURNIR]` gris visibles |
 | I19 | Titre et résumé du mémoire de M1 ; accord de l'encadrant pour les figures | À CONFIRMER / BLOQUANT (figures) | `src/i18n/fr.json` → `expertise.etudes.travaux[0]` | Texte sans figure |
@@ -33,6 +32,7 @@ Ordre : d'abord ce qui bloque la mise en ligne, puis le reste.
 | I1 | Choix de la composition d'accueil | VALIDÉ le 14/11/2026 : A | variable `HOME_VARIANT` (défaut `A`) | — |
 | I6 | Formulation du délai de 24 heures | À CONFIRMER | `src/config/site.ts` → `DELAI_REPONSE` (`long` et `court`) | « Réponse sous 24 heures » |
 | I8 | Liens directs des 2 offres Fiverr | À CONFIGURER | `src/data/offres.json` → `lien_fiverr` | Lien vers le profil |
+| I16 | Accords : client Gablok, entreprise du stage | VALIDÉ le 14/11/2026 | — | Projets 01 et 02 publiés, images dans le dépôt |
 | I13 | Aucun courriel automatique au visiteur | VALIDÉ | — | Respecté (`Code.gs` : notification à ENB, brouillon jamais envoyé) |
 | I14 | Outil d'audience et identifiant | À CONFIRMER, À CONFIGURER | variables `PUBLIC_ANALYTICS`, `PUBLIC_ANALYTICS_ID` | Désactivé |
 | I21 | Questions de FAQ réellement posées | À CONFIRMER | `src/i18n/fr.json` → `prestations.faq` | FAQ provisoire de `prestations.md` |
@@ -40,6 +40,5 @@ Ordre : d'abord ce qui bloque la mise en ligne, puis le reste.
 | I23 | Libellé de la page « Expertise et méthode » | PROVISOIRE | `src/i18n/fr.json` → `commun.menu.expertise`, `expertise.d1`, `seo.expertise` | « Expertise et méthode » |
 | — | Taille maximale réelle des fichiers | À MESURER | `src/config/site.ts` (`tailleMaxOctets`) et `apps-script/Code.gs` (`TAILLE_MAX_OCTETS`) | 10 Mo |
 | — | Temps passé par projet (facultatif) | À CONFIRMER | champ `temps_passe` d'un projet (absent = masqué) | Masqué |
-| — | Extrait autorisé pour la planche A en production | À CONFIRMER | `src/data/accueil.json` → `planche_repli` (image et textes des repères) | Vue coupée du Bâtiment S, repères PROVISOIRES tirés de la fiche du projet 03 |
 
 Une fois une information obtenue : la saisir à l'endroit indiqué, relancer `npm run check:publication`, puis reporter la date dans `ENB_SITE_WEB/03_TECHNIQUE/informations_a_confirmer.md`.

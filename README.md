@@ -67,12 +67,9 @@ Les informations manquantes sont écrites `[À FOURNIR ...]` : elles s'affichent
 3. Renseigner `cadre` (`mission-client`, `projet-anonymise` ou `formation-personnel`) et `autorisation` (`confirmee` ou `a-confirmer`) pour le projet **et** pour chaque image.
 4. Un projet ou une image en `a-confirmer` reste visible en local, avec un bandeau, et **n'entre jamais dans le build de production**.
 
-### Images sans autorisation écrite
+### Images sans autorisation
 
-Les images de Gablok et des réseaux sous dallage sont sur ce disque mais **exclues du dépôt Git** (`.gitignore`), faute de trace écrite de l'accord. Une copie fraîche du dépôt affiche donc « Visuel à venir » pour ces projets. Une fois l'accord archivé :
-
-1. retirer la ligne correspondante de `.gitignore` ;
-2. passer `autorisation: confirmee` dans le `index.md`.
+Une image de projet non autorisée ne doit pas entrer dans le dépôt : l'ajouter à `.gitignore` tant que l'accord manque. Au 14/11/2026, seules les images de coffrage restent en `a-confirmer` (remplissages jaunes, I17).
 
 ## Paramètres (`.env` en local, variables de l'hébergeur en ligne)
 

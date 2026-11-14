@@ -4,9 +4,6 @@
 
 | # | Problème | Effet | Piste |
 |---|---|---|---|
-| P1 | Images Gablok et réseaux absentes du dépôt Git (choix de sécurité : pas de plan sans accord écrit dans le dépôt) | Sur une copie fraîche du dépôt, ces projets affichent « Visuel à venir » et la planche A prend l'image de repli | Une fois l'accord archivé : retirer les lignes de `.gitignore` et commiter les images |
-| P2 | En production, seuls deux projets sont publiables (Bâtiment S ; coffrage sans image tant que la version sans jaune manque) | Accueil A : deux cartes au lieu de trois. Accueil B : deux lignes de réalisations. Planche A : image de repli | Réunir les accords (I16) et la version sans jaune (I17) |
-| P3 | Image de repli de la planche A : rendu 3D sur fond sombre, et non plan noir sur blanc | Moins proche de la charte (« plans en noir sur blanc ») que l'extrait Gablok | Fournir un extrait de plan 2D autorisé (`src/data/accueil.json`) |
 | P4 | Appel réel au service Google non testé | La mise en service peut révéler un réglage à ajuster (autorisations, taille maximale) | Test de `apps-script/README.md`, étape 6 |
 | P5 | La vérification de l'origine (`ALLOWED_ORIGIN`) repose sur une valeur envoyée par le navigateur | Contrôle indicatif seulement : Apps Script ne voit pas l'en-tête `Origin` | Les vraies protections sont Turnstile (côté serveur), le champ piège, le délai minimal et les longueurs maximales |
 | P6 | Le contrôle sans JavaScript signale la page 404 (texte court, 62 caractères) | Aucun : la page est volontairement courte | — |
@@ -24,7 +21,6 @@
 | Conservation : 3 ans | `src/data/legal.json` | I15 |
 | Taille maximale : 10 Mo | `src/config/site.ts`, `Code.gs` | À mesurer |
 | Recadrage mobile de la planche A : 62 % supérieurs du plan | `src/data/accueil.json` | I22 |
-| Image et repères de repli de la planche A (Bâtiment S) | `src/data/accueil.json` → `planche_repli` | Gablok non autorisé ; textes tirés de la fiche du projet 03 |
 | Textes des aperçus « Parcours » et « Méthode » du registre B (ligne 07) | `src/i18n/fr.json` → `accueil.registre.expertise_*` | Résumés courts écrits à partir des textes validés du parcours et de la méthode |
 | Registre B : lignes en **liens** améliorés plutôt qu'en boutons | `src/components/home/Registre.astro` | Sans JavaScript, chaque ligne ouvre sa page. Avec JavaScript : le survol, le focus ou le premier toucher mettent à jour l'aperçu, la seconde activation ouvre la page (comportement demandé) |
 | Registre B : ligne initiale = première réalisation | `HomeB.astro` | Comme la maquette (ligne 04) |

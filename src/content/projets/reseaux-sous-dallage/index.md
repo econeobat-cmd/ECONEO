@@ -8,9 +8,9 @@ cadre_detail: Projet professionnel anonymisé. Stage d'assistant conducteur de t
 annee: '2025'
 outils: [AutoCAD]
 statut: Terminé
-# À CONFIRMER (D5, I16) : accord de l'entreprise déclaré par Yanis (octobre 2026), trace écrite à réunir.
-autorisation: a-confirmer
-autorisation_note: Accord de l'entreprise déclaré (octobre 2026) ; trace écrite à réunir.
+# VALIDÉ par Yanis le 14/11/2026 : accord de l'entreprise confirmé.
+autorisation: confirmee
+autorisation_note: Accord confirmé par Yanis (14/11/2026).
 ordre: 2
 accueil: 3
 contexte: Plan de réseaux sous dallage d'un sous-sol, avec séparateur d'hydrocarbures, dessiné personnellement sous AutoCAD pendant le stage, pour le chantier de l'entreprise.
@@ -21,9 +21,9 @@ images:
   - src: reseaux_plan-general.png
     legende: Plan des réseaux sous dallage d'un sous-sol, extrait. Original au 1/250. Travail de stage.
     alt: Extrait du plan des réseaux sous dallage d'un sous-sol, canalisations et regards.
-    autorisation: a-confirmer
+    autorisation: confirmee
   - src: reseaux_detail-separateur.png
     legende: Détail du séparateur d'hydrocarbures. Travail de stage.
     alt: Détail du séparateur d'hydrocarbures en plan et en coupe.
-    autorisation: a-confirmer
+    autorisation: confirmee
 ---

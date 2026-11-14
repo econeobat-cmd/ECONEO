@@ -29,7 +29,8 @@ Date : 14/11/2026. Environnement : Windows 11, Node 26.13, Astro 7.4, Chrome (he
 | Prix Fiverr | PROVISOIRE | « Prix à confirmer » visible hors production |
 | Liens directs des offres Fiverr | À CONFIGURER | Lien vers le profil |
 | Mentions légales, confidentialité | PROVISOIRE | Structure complète, `[À FOURNIR]`, bandeau « Page non prête à publier » |
-| Projets non autorisés (01, 02) et images de coffrage | PROVISOIRE | Visibles et signalés en local ; absents du build de production (vérifié) |
+| Projets 01 et 02 | OPÉRATIONNEL | Accords confirmés par Yanis le 14/11/2026, publiés |
+| Images de coffrage (jaune) | PROVISOIRE | Visibles et signalées en local ; absentes du build de production (vérifié) |
 | Comparateur avant/après | NON TESTÉ en situation | Composant prêt, aucun couple d'images autorisé à afficher |
 | Plan du site, robots.txt, données structurées | OPÉRATIONNEL | `robots.txt` interdit l'indexation hors production |
 | Compatibilité GitHub Pages (`BASE_PATH`) | OPÉRATIONNEL | Build avec `/enb-site/` : liens, police et ressources corrects |
@@ -46,8 +47,8 @@ Contrôle automatique (`npm run check:pages`, Chrome headless) sur 16 adresses �
 | Accueil B (comparaison) | `/apercu-accueil/b/` | idem (variante B) | OK | OPÉRATIONNEL, hors production |
 | Prestations | `/prestations/` | Prestations : redessin 2D et maquette Revit, ENB | OK | PROVISOIRE (prix) |
 | Réalisations | `/realisations/` | Réalisations, ENB | OK | OPÉRATIONNEL |
-| Fiche 01 Gablok | `/realisations/maison-adaptation-gablok/` | | OK | PROVISOIRE (non publiable, local) |
-| Fiche 02 Réseaux | `/realisations/reseaux-sous-dallage/` | | OK | PROVISOIRE (non publiable, local) |
+| Fiche 01 Gablok | `/realisations/maison-adaptation-gablok/` | | OK | OPÉRATIONNEL (commentaire `[À FOURNIR]`) |
+| Fiche 02 Réseaux | `/realisations/reseaux-sous-dallage/` | | OK | OPÉRATIONNEL (textes `[À FOURNIR]`) |
 | Fiche 03 Bâtiment S | `/realisations/batiment-s-maquette-revit/` | | OK | OPÉRATIONNEL (textes `[À FOURNIR]`) |
 | Fiche 04 Coffrage | `/realisations/plans-de-coffrage/` | | OK | PROVISOIRE (images hors production) |
 | Expertise et méthode | `/expertise-methode/` | Expertise et méthode, ENB | OK | OPÉRATIONNEL (Études : `[À FOURNIR]`) |

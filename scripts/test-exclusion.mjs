@@ -32,7 +32,7 @@ function fichiers(dossier) {
 }
 
 // Fichiers et projets qui ne doivent pas être publiés tant que l'autorisation manque
-const interdits = ['gablok', 'reseaux', 'plan_fondations', 'plan_ph-', 'maison-adaptation-gablok', 'reseaux-sous-dallage'];
+const interdits = ['plan_fondations', 'plan_ph-'];
 const signalements = ['signalement', 'PROVISOIRE', 'Non publiable', 'bandeau-etape', 'Prix à confirmer', 'clé de TEST'];
 const problemes = [];
 for (const f of fichiers(sortie)) {
