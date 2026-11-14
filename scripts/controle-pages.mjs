@@ -15,7 +15,8 @@ const racine = fileURLToPath(new URL('..', import.meta.url));
 const arg = (nom, defaut) => process.argv.find((a) => a.startsWith(`--${nom}=`))?.split('=')[1] ?? defaut;
 const BASE = arg('base', 'http://localhost:4321');
 const CAPTURES = process.argv.includes('--captures');
-const LARGEURS = [390, 768, 1280, 1440];
+const SANS_JS = process.argv.includes('--sans-js'); // lecture sans JavaScript
+const LARGEURS = process.argv.includes('--sans-js') ? [390, 1280] : [390, 768, 1280, 1440];
 const PAGES = [
   '/',
   '/apercu-accueil/a/',
@@ -117,6 +118,7 @@ try {
     if (m.method === 'Page.loadEventFired' && chargee) chargee();
   });
   for (const domaine of ['Page', 'Runtime', 'Log', 'Network']) await s.envoyer(`${domaine}.enable`);
+  if (SANS_JS) await s.envoyer('Emulation.setScriptExecutionDisabled', { value: true });
 
   if (CAPTURES) mkdirSync(join(racine, 'docs', 'captures'), { recursive: true });
 
@@ -143,6 +145,7 @@ try {
           debordement: document.documentElement.scrollWidth - window.innerWidth,
           hauteur: document.documentElement.scrollHeight,
           imagesSansAlt: [...document.images].filter(i => !i.hasAttribute('alt')).length,
+          texte: (document.querySelector('main')?.innerText ?? '').length,
           imagesCassees: [...document.images].filter(i => i.complete && i.naturalWidth === 0 && i.loading !== 'lazy').length
         })`,
       });
@@ -150,6 +153,7 @@ try {
       const ligne = { chemin, largeur, ...v, erreurs: [...new Set(erreurs)] };
       rapport.push(ligne);
       const etat = ligne.erreurs.length || v.debordement > 0 || !v.titre || !v.description || v.imagesSansAlt || v.imagesCassees || v.h1 !== 1 ? 'À VÉRIFIER' : 'OK';
+      if (SANS_JS && v.texte < 150) ligne.erreurs.push(`sans JavaScript : contenu principal trop court (${v.texte} caractères)`);
       console.log(`${etat.padEnd(10)} ${String(largeur).padStart(4)} px  ${chemin}${v.debordement > 0 ? `  débordement ${v.debordement}px` : ''}${v.h1 !== 1 ? `  h1=${v.h1}` : ''}`);
       for (const e of ligne.erreurs) console.log(`             ${e}`);
 

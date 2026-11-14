@@ -12,6 +12,10 @@ const SITE_URL = lire('SITE_URL', 'https://econeobat.fr'); // À CONFIRMER : sub
 let BASE_PATH = lire('BASE_PATH', '/');
 if (!BASE_PATH.startsWith('/')) BASE_PATH = '/' + BASE_PATH;
 if (!BASE_PATH.endsWith('/')) BASE_PATH += '/';
+if (/[:\s]/.test(BASE_PATH)) {
+  // Ex. Git Bash convertit /depot/ en C:/Program Files/Git/depot/ : utiliser MSYS_NO_PATHCONV=1 ou PowerShell.
+  throw new Error(`BASE_PATH invalide (« ${BASE_PATH} ») : attendu « / » ou « /nom-du-depot/ ».`);
+}
 
 export default defineConfig({
   site: SITE_URL,

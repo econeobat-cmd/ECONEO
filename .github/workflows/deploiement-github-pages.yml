@@ -1,0 +1,51 @@
+# Déploiement sur GitHub Pages (alternative à Cloudflare Pages). PRÉPARÉ, NON ACTIVÉ :
+# rien n'est publié tant que le dépôt distant n'existe pas et que Pages n'est pas activé par Yanis.
+# Variables à créer dans Settings > Secrets and variables > Actions > Variables (voir docs/DEPLOIEMENT.md).
+name: Déploiement GitHub Pages
+
+on:
+  workflow_dispatch: # lancement manuel uniquement
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  construction:
+    runs-on: ubuntu-latest
+    env:
+      PUBLIC_STAGE: ${{ vars.PUBLIC_STAGE }}
+      HOME_VARIANT: ${{ vars.HOME_VARIANT }}
+      SITE_URL: ${{ vars.SITE_URL }}
+      BASE_PATH: ${{ vars.BASE_PATH }}
+      PUBLIC_FORM_ENDPOINT: ${{ vars.PUBLIC_FORM_ENDPOINT }}
+      PUBLIC_TURNSTILE_SITEKEY: ${{ vars.PUBLIC_TURNSTILE_SITEKEY }}
+      PUBLIC_ANALYTICS: ${{ vars.PUBLIC_ANALYTICS }}
+      PUBLIC_ANALYTICS_ID: ${{ vars.PUBLIC_ANALYTICS_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run check:links
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  publication:
+    needs: construction
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - id: deploiement
+        uses: actions/deploy-pages@v4

@@ -3,7 +3,7 @@
 import Signalement from '../ui/Signalement.astro';
 import t from '../../i18n';
 import { offre, prixFormate, prixAConfirmer, dateVerification } from '../../lib/offres';
-import { remplir } from '../../lib/texte';
+import { remplir, marquer } from '../../lib/texte';
 
 interface Props {
   code: string;
@@ -64,7 +64,7 @@ const p = t.prestations;
           </tbody>
         </table>
       </div>
-      <p class="note">{dateVerification()}</p>
+      <p class="note" set:html={marquer(dateVerification())} />
       {prixAConfirmer(code) && (
         <p>
           <Signalement texte={`${p.formules} : ${t.commun.signalements.prix}. ${t.commun.signalements.prix_detail}`} />

@@ -53,7 +53,8 @@ export function controler() {
     lignes.forEach((ligne, i) => {
       for (const m of ligne.matchAll(motif)) {
         // Les messages d'interface qui affichent eux-mêmes le marqueur « À CONFIGURER » ne sont pas des manques de contenu.
-        if (ligne.includes('"verifie_le_absent"')) continue;
+        // Idem pour les commentaires de statut des fichiers de données ("_statut", "_source").
+        if (/"(verifie_le_absent|page_non_prete|_statut|_source)"\s*:/.test(ligne)) continue;
         ajouter('Contenu manquant', `${relative(racine, fichier)}:${i + 1} ${m[0]}`);
       }
     });
