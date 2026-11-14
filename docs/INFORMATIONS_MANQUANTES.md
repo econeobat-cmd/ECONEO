@@ -15,8 +15,8 @@ Ordre : d'abord ce qui bloque la mise en ligne, puis le reste. Mise à jour du 1
 | I9 | Hébergeur | VALIDÉ le 14/11/2026 : GitHub Pages ; contact par lien (https://support.github.com) à la place du téléphone, choix de Yanis (la LCEN mentionne un téléphone) | `src/data/legal.json` → « Hébergeur » | — |
 | I7 | Prix publiés des 6 formules Fiverr, délais, révisions | VALIDÉ le 14/11/2026 | Prix identiques aux documents B, vérifiés le 14/11/2026 | — |
 | I10 | Domaine | VALIDÉ le 14/11/2026 | GitHub Pages : https://econeobat-cmd.github.io/ECONEO/ (SITE_URL + BASE_PATH=/ECONEO/) | — |
-| I11 | Compte Cloudflare, widget Turnstile | À CONFIGURER | variable `PUBLIC_TURNSTILE_SITEKEY` ; clé secrète dans les propriétés du script | Clé de test en local |
-| I12 | Déploiement Apps Script | FAIT le 14/11/2026 : script déployé, réponse vérifiée (GET, refus du jeton invalide et du champ piège, redirection 302) ; envoi complet à tester avec la clé de site Turnstile | `.env` (local) et variable GitHub `PUBLIC_FORM_ENDPOINT` | — |
+| I11 | Widget Turnstile | FAIT le 14/11/2026 : clé de site en place ; refusée sur localhost par Cloudflare (110200), à vérifier en ligne sur econeobat-cmd.github.io | `.env` et variable GitHub `PUBLIC_TURNSTILE_SITEKEY` ; clé secrète dans le script | — |
+| I12 | Déploiement Apps Script | FAIT et TESTÉ le 14/11/2026 : envoi complet depuis le site local (clés de test Turnstile), référence ENB-D-2026-001 reçue | `.env` (local) et variable GitHub `PUBLIC_FORM_ENDPOINT` | — |
 | I15 | Durée de conservation des demandes | VALIDÉ le 14/11/2026 | 3 ans | — |
 | I17 | Extraits de coffrage sans remplissage jaune | VALIDÉ le 14/11/2026 | Publiés tels quels (exception à la charte assumée) | — |
 | I18 | Textes des fiches projet | VALIDÉ le 14/11/2026, sauf le commentaire Gablok (À FOURNIR) | `src/content/projets/maison-adaptation-gablok/index.md` → `commentaire` | `[À FOURNIR]` |

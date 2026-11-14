@@ -91,7 +91,7 @@ Contrôle automatique (`npm run check:pages`, Chrome headless) sur 16 adresses �
 | Double clic sur Envoyer | Un seul POST reçu | OPÉRATIONNEL |
 | Rechargement de la page Demande | Champs restaurés (hors fichiers) | OPÉRATIONNEL |
 | Bouton pendant l'envoi | Désactivé, « Envoi en cours… », `aria-busy` | OPÉRATIONNEL |
-| Envoi réel vers Apps Script | — | **NON TESTÉ** : demande le déploiement de Yanis (test décrit dans `apps-script/README.md`, étape 6) |
+| Envoi réel vers Apps Script (14/11/2026) | Clés de test Turnstile : page Merci ENB-D-2026-001 ; vraie clé : jeton invalide refusé (`turnstile`), champ piège refusé (`validation`), 302 + CORS vérifiés | OPÉRATIONNEL (ligne, Drive, brouillon, notification à confirmer par Yanis) |
 
 ## 5. Clavier et accessibilité
 
