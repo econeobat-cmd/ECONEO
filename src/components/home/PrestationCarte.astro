@@ -1,0 +1,100 @@
+---
+// Carte de prestation (variante A) : en-tête gris de planche, « Vous fournissez / Vous recevez », pied avec prix.
+import Signalement from '../ui/Signalement.astro';
+import { lien } from '../../config/site';
+import t from '../../i18n';
+import { remplir } from '../../lib/texte';
+import { prixMinimum, prixAConfirmer, lienFiverr } from '../../lib/offres';
+import type { Prestation } from '../../lib/accueil';
+
+interface Props {
+  prestation: Prestation;
+}
+const d = Astro.props.prestation.data;
+const a = t.accueil.prestations;
+const fiverr = lienFiverr(d.code);
+---
+
+<article class="carte-prestation">
+  <header class="carte-prestation__entete">
+    <span class="num">{d.numero}</span>
+    <h3 class="d3">{d.titre}</h3>
+  </header>
+  <div class="carte-prestation__corps">
+    <div>
+      <h4 class="lab">{a.fournissez}</h4>
+      <p>{d.fournissez}</p>
+    </div>
+    <div>
+      <h4 class="lab">{a.recevez}</h4>
+      <p>{d.recevez}</p>
+    </div>
+  </div>
+  <footer class="carte-prestation__pied">
+    <p>
+      {remplir(a.pied, { prix: prixMinimum(d.code) })}
+      {prixAConfirmer(d.code) && <Signalement texte={t.commun.signalements.prix} />}
+    </p>
+    <p class="carte-prestation__liens">
+      <a href={lien(`/demande/?prestation=${d.code}`)}>{a.lien_proposition}</a>
+      <a href={fiverr.href} rel="noopener" target="_blank">{a.lien_fiverr}<span class="sr-only"> {t.commun.nouvel_onglet}</span></a>
+    </p>
+  </footer>
+</article>
+
+<style>
+  .carte-prestation {
+    border: var(--cadre-fin);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .carte-prestation__entete {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    background: var(--enb-fond-clair);
+    border-bottom: var(--cadre-fin);
+    padding: 14px 16px;
+  }
+  .carte-prestation__entete .num {
+    white-space: nowrap;
+    font-size: 14px;
+  }
+  .carte-prestation__entete .d3 {
+    font-size: 17px;
+  }
+  .carte-prestation__corps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px 24px;
+    padding: 16px;
+    flex: 1;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .carte-prestation__corps .lab {
+    font-size: 11px;
+    margin-bottom: 6px;
+  }
+  .carte-prestation__pied {
+    border-top: var(--filet);
+    padding: 8px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 16px;
+    font-size: 13px;
+  }
+  .carte-prestation__liens {
+    display: flex;
+    gap: 16px;
+    font-weight: 600;
+  }
+  .carte-prestation__liens a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--cible-min);
+  }
+</style>

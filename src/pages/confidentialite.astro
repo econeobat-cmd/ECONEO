@@ -1,0 +1,7 @@
+---
+import PageLegale from '../components/layout/PageLegale.astro';
+import legal from '../data/legal.json';
+import t from '../i18n';
+---
+
+<PageLegale titre={t.seo.confidentialite.titre} description={t.seo.confidentialite.description} d1={legal.confidentialite.d1} sections={legal.confidentialite.sections} />

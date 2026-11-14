@@ -1,0 +1,14 @@
+---
+// Signalement interne d'un élément PROVISOIRE ou incomplet. Jamais rendu en production.
+import { SIGNALER } from '../../config/site';
+import { marquer } from '../../lib/texte';
+
+interface Props {
+  texte: string;
+  /** "ligne" : petite étiquette ; "bloc" : encadré. */
+  forme?: 'ligne' | 'bloc';
+}
+const { texte, forme = 'ligne' } = Astro.props;
+---
+
+{SIGNALER && (forme === 'ligne' ? <span class="signalement-ligne" set:html={marquer(texte)} /> : <p class="signalement" role="note" set:html={marquer(texte)} />)}

@@ -1,0 +1,101 @@
+---
+// Accueil, composition B « Index » (À CONFIRMER). Contenu identique à A, organisation différente.
+// Jaune : uniquement sur la ligne « Demander une proposition » du registre.
+import Registre from './Registre.astro';
+import EtudesLigne from './EtudesLigne.astro';
+import { lien } from '../../config/site';
+import t from '../../i18n';
+import { sansSurlignage } from '../../lib/texte';
+import { registre } from '../../lib/accueil';
+
+const a = t.accueil;
+const lignes = await registre();
+const initiale = lignes.find((l) => l.groupe === 'realisations')?.id ?? lignes[0].id;
+---
+
+<div class="conteneur">
+  <section class="ouverture" aria-labelledby="titre-accueil">
+    <p class="lab">{a.lab}</p>
+    <h1 id="titre-accueil" class="d1 ouverture__d1">{a.d1}</h1>
+    <div class="ouverture__bas">
+      <p class="d2 ouverture__d2">{sansSurlignage(a.d2)}</p>
+      <a href={lien('/demande/')} class="bouton bouton--principal ouverture__bouton">{t.commun.bouton_principal}</a>
+    </div>
+  </section>
+
+  <section class="section" aria-label={a.registre.aria}>
+    <Registre lignes={lignes} initiale={initiale} />
+  </section>
+
+  <section class="section" aria-labelledby="titre-methode">
+    <h2 id="titre-methode" class="d2 methode__titre">{a.methode_b.d2}</h2>
+    <ol role="list" class="methode-lignes">
+      {
+        a.methode.etapes.map((etape, i) => (
+          <li>
+            <span class="num">
+              {a.methode_b.prefixe}
+              {i + 1}
+            </span>
+            <span>{etape}</span>
+          </li>
+        ))
+      }
+    </ol>
+    <p class="note hors">{a.prestations.hors_perimetre}</p>
+    <EtudesLigne />
+  </section>
+</div>
+
+<style>
+  .ouverture {
+    padding-top: clamp(32px, 6vw, 72px);
+    display: grid;
+    gap: 16px;
+  }
+  .ouverture__d1 {
+    font-size: clamp(36px, 7.3vw, 94px);
+  }
+  .ouverture__bas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px 48px;
+    margin-top: 8px;
+  }
+  .ouverture__d2 {
+    font-size: clamp(22px, 2.6vw, 32px);
+    max-width: 26em;
+  }
+  .methode__titre {
+    margin-bottom: 24px;
+  }
+  .methode-lignes {
+    border-top: var(--cadre);
+  }
+  .methode-lignes li {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 16px;
+    padding: 14px 8px;
+    border-bottom: var(--filet);
+    font-size: 17px;
+  }
+  .methode-lignes .num {
+    font-size: 17px;
+    padding-top: 2px;
+  }
+  .hors {
+    margin: 16px 0 24px;
+  }
+  @media (max-width: 640px) {
+    .methode-lignes li {
+      grid-template-columns: 48px 1fr;
+      font-size: 16px;
+    }
+    .ouverture__bouton {
+      width: auto;
+    }
+  }
+</style>

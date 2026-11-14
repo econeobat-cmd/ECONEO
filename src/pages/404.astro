@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../components/layout/BaseLayout.astro';
+import { lien } from '../config/site';
+import t from '../i18n';
+---
+
+<BaseLayout titre={t.seo.erreur404.titre} description={t.seo.erreur404.description} noindex>
+  <div class="conteneur entete-page erreur">
+    <p class="num erreur__code" aria-hidden="true">404</p>
+    <h1 class="d2">{t.erreur404.d2}</h1>
+    <div class="boutons">
+      <a href={lien('/')} class="bouton bouton--secondaire">{t.erreur404.accueil}</a>
+      <a href={lien('/demande/')} class="bouton bouton--principal">{t.erreur404.demande}</a>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .erreur {
+    padding-top: 72px;
+  }
+  .erreur__code {
+    font-size: clamp(64px, 12vw, 140px);
+  }
+</style>

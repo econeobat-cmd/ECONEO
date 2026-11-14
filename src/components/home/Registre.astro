@@ -1,0 +1,296 @@
+---
+// Variante B : registre numéroté et panneau d'aperçu.
+// Survol, focus ou premier toucher d'une ligne : met à jour l'aperçu (aria-live).
+// Seconde activation (clic, Entrée) d'une ligne déjà active : ouvre la page (PROVISOIRE, voir docs).
+// Sans JavaScript : chaque ligne est un lien direct vers sa page ; l'aperçu initial reste affiché.
+import ImagePlan from '../ui/ImagePlan.astro';
+import Signalement from '../ui/Signalement.astro';
+import t from '../../i18n';
+import { marquer } from '../../lib/texte';
+import type { LigneRegistre } from '../../lib/accueil';
+
+interface Props {
+  lignes: LigneRegistre[];
+  /** Ligne affichée au chargement (première réalisation, comme la maquette). */
+  initiale: string;
+}
+const { lignes, initiale } = Astro.props;
+const r = t.accueil.registre;
+const groupes = [
+  { cle: 'prestations', titre: r.groupe_prestations },
+  { cle: 'realisations', titre: r.groupe_realisations },
+  { cle: 'expertise', titre: r.groupe_expertise },
+  { cle: 'demande', titre: '' },
+] as const;
+---
+
+<div class="registre" data-registre>
+  <div class="registre__liste">
+    <div class="registre__entete lab" aria-hidden="true">
+      <span>{r.col_numero}</span>
+      <span>{r.col_designation}</span>
+      <span>{r.col_cadre}</span>
+    </div>
+    <p id="registre-consigne" class="sr-only">{r.consigne}</p>
+    <nav aria-label={r.aria}>
+      {
+        groupes.map((g) => {
+          const items = lignes.filter((l) => l.groupe === g.cle);
+          if (!items.length) return null;
+          return (
+            <div class:list={['registre__groupe', `registre__groupe--${g.cle}`]}>
+              {g.titre && <p class="lab registre__groupe-titre">{g.titre}</p>}
+              <ul role="list">
+                {items.map((l) => (
+                  <li>
+                    <a
+                      href={l.href}
+                      class:list={['registre__ligne', { 'est-active': l.id === initiale }]}
+                      data-ligne={l.id}
+                      aria-controls="registre-apercu"
+                      aria-describedby="registre-consigne"
+                      aria-current={l.id === initiale ? 'true' : undefined}
+                    >
+                      <span class="num registre__num">{l.numero}</span>
+                      <span class:list={['d3 registre__titre']}>{l.groupe === 'demande' ? <mark class="hl">{l.titre}</mark> : l.titre}</span>
+                      <span class="registre__cadre">
+                        <strong>{l.cadre}</strong>
+                        <span>{l.statut}</span>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          );
+        })
+      }
+    </nav>
+  </div>
+
+  <aside class="registre__apercu" id="registre-apercu" aria-label={r.apercu_aria} aria-live="polite">
+    {
+      lignes.map((l) => (
+        <div class="apercu" data-apercu={l.id} hidden={l.id !== initiale}>
+          {l.apercu.image !== undefined && (
+            <div class="figure-plan apercu__image">
+              <ImagePlan image={l.apercu.image} alt={l.apercu.alt ?? ''} ratio="4 / 3" sizes="(max-width: 860px) 100vw, 340px" largeurs={[340, 680]} chargement={l.id === initiale ? 'eager' : 'lazy'} />
+            </div>
+          )}
+          {l.apercu.colonnes && (
+            <div class="apercu__colonnes">
+              {l.apercu.colonnes.map((c) => (
+                <div>
+                  <p class="lab">{c.label}</p>
+                  <p>{c.texte}</p>
+                </div>
+              ))}
+            </div>
+          )}
+          {l.apercu.texte && <p class="apercu__texte">{l.apercu.texte}</p>}
+          {l.apercu.legende && <p class="apercu__legende" set:html={marquer(l.apercu.legende, { surligner: false })} />}
+          {l.apercu.note && <p class="note">{l.apercu.note}</p>}
+          {l.signal && <Signalement texte={l.signal} />}
+          <a href={l.href} class="lien-fort apercu__lien">
+            {l.apercu.lien}
+            <span class="sr-only"> : {l.titre}</span>
+          </a>
+        </div>
+      ))
+    }
+  </aside>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-registre]').forEach((racine) => {
+    const lignes = [...racine.querySelectorAll<HTMLAnchorElement>('[data-ligne]')];
+    const apercus = [...racine.querySelectorAll<HTMLElement>('[data-apercu]')];
+    let active = lignes.find((l) => l.classList.contains('est-active'))?.dataset.ligne ?? '';
+    // Sur un écran tactile, le premier toucher n'a pas de survol : on mémorise l'activation récente.
+    let activationParPointeur = false;
+
+    const activer = (id: string) => {
+      if (id === active) return;
+      active = id;
+      lignes.forEach((l) => {
+        const estActive = l.dataset.ligne === id;
+        l.classList.toggle('est-active', estActive);
+        if (estActive) l.setAttribute('aria-current', 'true');
+        else l.removeAttribute('aria-current');
+      });
+      apercus.forEach((a) => (a.hidden = a.dataset.apercu !== id));
+    };
+
+    lignes.forEach((ligne) => {
+      const id = ligne.dataset.ligne!;
+      ligne.addEventListener('mouseenter', () => activer(id));
+      ligne.addEventListener('focus', () => activer(id));
+      ligne.addEventListener('pointerdown', (ev) => {
+        activationParPointeur = ev.pointerType !== 'mouse' && active !== id;
+      });
+      ligne.addEventListener('click', (ev) => {
+        // Premier toucher sur une ligne non active : afficher l'aperçu au lieu d'ouvrir la page.
+        if (activationParPointeur || active !== id) {
+          ev.preventDefault();
+          activationParPointeur = false;
+          activer(id);
+        }
+      });
+    });
+  });
+</script>
+
+<style>
+  .registre {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 32px;
+    align-items: start;
+  }
+  .registre__entete,
+  .registre__ligne {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr) 160px;
+    gap: 0 16px;
+  }
+  .registre__entete {
+    padding: 0 0 12px;
+    border-bottom: var(--cadre);
+  }
+  .registre__groupe-titre {
+    padding: 20px 0 10px;
+    border-bottom: var(--filet);
+  }
+  .registre__ligne {
+    padding: 16px 8px;
+    border-bottom: var(--filet);
+    text-decoration: none;
+    align-items: start;
+    transition: background-color var(--duree-courte);
+  }
+  .registre__ligne.est-active {
+    background: var(--enb-fond-clair);
+    border-bottom-color: var(--enb-noir);
+    box-shadow: inset 0 1.5px 0 var(--enb-noir);
+  }
+  .registre__ligne:focus-visible {
+    outline-offset: -2px;
+  }
+  .registre__num {
+    font-size: 18px;
+    padding-top: 3px;
+  }
+  .registre__titre {
+    font-size: clamp(18px, 1.8vw, 22px);
+  }
+  .registre__cadre {
+    display: grid;
+    font-size: 13px;
+    line-height: 1.4;
+    padding-top: 4px;
+  }
+  .registre__cadre span {
+    color: var(--enb-gris);
+  }
+  .registre__groupe--demande {
+    margin-top: 32px;
+    border-top: var(--cadre);
+  }
+  .registre__groupe--demande .registre__ligne {
+    border-bottom: var(--cadre);
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+  .registre__ligne:focus-visible .hl {
+    background: transparent;
+  }
+  .registre__apercu {
+    position: sticky;
+    top: 24px;
+  }
+  .apercu {
+    display: grid;
+    gap: 12px;
+    animation: apparition var(--duree-moyenne) ease-out;
+  }
+  .apercu[hidden] {
+    display: none;
+  }
+  @keyframes apparition {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  .apercu__image {
+    border: var(--cadre-fin);
+  }
+  .apercu__colonnes {
+    border: var(--cadre-fin);
+    padding: 16px;
+    display: grid;
+    gap: 16px;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .apercu__colonnes .lab {
+    margin-bottom: 4px;
+    font-size: 11px;
+  }
+  .apercu__texte,
+  .apercu__legende {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .apercu__lien {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--cible-min);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .apercu {
+      animation: none;
+    }
+  }
+  @media (max-width: 860px) {
+    .registre {
+      grid-template-columns: 1fr;
+    }
+    .registre__apercu {
+      order: -1;
+      position: static;
+    }
+    .apercu__image {
+      max-height: 220px;
+    }
+    .apercu__image :global(.image-plan) {
+      max-height: 218px;
+      aspect-ratio: auto !important;
+    }
+    .apercu__image :global(img) {
+      max-height: 218px;
+      object-fit: contain;
+    }
+  }
+  @media (max-width: 640px) {
+    .registre__entete {
+      grid-template-columns: 48px 1fr;
+    }
+    .registre__entete span:last-child {
+      display: none;
+    }
+    .registre__ligne {
+      grid-template-columns: 48px minmax(0, 1fr);
+      padding: 14px 4px;
+    }
+    .registre__cadre {
+      grid-column: 2;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 8px;
+      padding-top: 4px;
+    }
+  }
+</style>

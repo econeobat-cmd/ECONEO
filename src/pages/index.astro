@@ -1,7 +1,13 @@
 ---
+// Accueil : la variante est choisie par HOME_VARIANT (A ou B), voir src/config/site.ts.
+// Pour comparer sans changer le paramètre : /apercu-accueil/a/ et /apercu-accueil/b/ (hors production).
 import BaseLayout from '../components/layout/BaseLayout.astro';
+import HomeA from '../components/home/HomeA.astro';
+import HomeB from '../components/home/HomeB.astro';
+import { HOME_VARIANT } from '../config/site';
 import t from '../i18n';
 ---
-<BaseLayout titre={t.seo.accueil.titre} description={t.seo.accueil.description}>
-  <div class="conteneur"><h1 class="d1">{t.accueil.d1}</h1></div>
+
+<BaseLayout titre={t.seo.accueil.titre} description={t.seo.accueil.description} enteteFilet={HOME_VARIANT === 'B'}>
+  {HOME_VARIANT === 'A' ? <HomeA /> : <HomeB />}
 </BaseLayout>

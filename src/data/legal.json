@@ -1,0 +1,56 @@
+{
+  "_statut": "Structure VALIDÉE. Contenu des mentions BLOQUANT pour la mise en ligne (D15, I2 à I5, I9). Confidentialité PROVISOIRE (I15). Remplacer chaque [À FOURNIR ...] par l'information confirmée.",
+  "mentions": {
+    "d1": "Mentions légales",
+    "maj": "[À FOURNIR : date de mise à jour]",
+    "sections": [
+      {
+        "titre": "Éditeur du site",
+        "lignes": [
+          ["Nom et prénom", "Yanis Noël"],
+          ["Mention", "[À FOURNIR : « entrepreneur individuel » ou « EI », selon l'immatriculation]"],
+          ["Adresse de domiciliation", "[À FOURNIR]"],
+          ["Courriel", "econeobat@gmail.com"],
+          ["Téléphone", "07 57 50 67 78"],
+          ["Immatriculation (RCS ou RNE)", "[À FOURNIR]"],
+          ["TVA intracommunautaire", "[À FOURNIR ou « non applicable »]"]
+        ]
+      },
+      {
+        "titre": "Directeur de la publication",
+        "lignes": [["Nom", "Yanis Noël [À CONFIRMER]"]]
+      },
+      {
+        "titre": "Hébergeur",
+        "lignes": [["Hébergeur", "[À FOURNIR selon l'hébergeur retenu : raison sociale, adresse, téléphone, recopiés depuis son site officiel]"]]
+      },
+      {
+        "titre": "Propriété intellectuelle",
+        "texte": "Les textes, plans et images de ce site sont la propriété d'EconeoBat ou de leurs auteurs, et publiés avec leur accord. Toute reproduction demande une autorisation écrite."
+      },
+      {
+        "titre": "Police de caractères",
+        "texte": "Archivo, sous licence SIL Open Font License 1.1, hébergée avec le site."
+      }
+    ]
+  },
+  "confidentialite": {
+    "d1": "Confidentialité",
+    "sections": [
+      { "titre": "Données collectées", "texte": "Celles du formulaire de demande (et les fichiers joints)." },
+      { "titre": "Finalité", "texte": "Répondre à votre demande et, si elle aboutit, réaliser la mission." },
+      { "titre": "Destinataire", "texte": "Yanis Noël (EconeoBat) uniquement. Stockage : compte Google d'ENB (Gmail, Google Sheets, Google Drive)." },
+      { "titre": "Durée de conservation", "texte": "[À CONFIRMER : 3 ans après le dernier échange pour une demande sans suite (proposition)]" },
+      {
+        "titre": "Services tiers",
+        "liste": [
+          "Cloudflare Turnstile (protection contre les robots)",
+          "Outil de mesure d'audience sans cookie [À CONFIGURER : nom de l'outil]",
+          "Hébergeur [À FOURNIR]"
+        ]
+      },
+      { "titre": "Cookies", "texte": "Aucun cookie de suivi. La fermeture de la pastille Fiverr est mémorisée dans votre navigateur (donnée technique locale, sans suivi)." },
+      { "titre": "Vos droits", "texte": "Accès, rectification, suppression, sur simple demande à econeobat@gmail.com." }
+    ]
+  }
+}

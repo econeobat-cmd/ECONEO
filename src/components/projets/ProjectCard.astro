@@ -1,0 +1,81 @@
+---
+// Carte de projet : image 4/3, titre, cartouche à trois cellules (numéro, cadre, outil et statut).
+import ImagePlan from '../ui/ImagePlan.astro';
+import Cartouche from '../ui/Cartouche.astro';
+import Signalement from '../ui/Signalement.astro';
+import { lien } from '../../config/site';
+import t from '../../i18n';
+import { slug, vignetteProjet, estAutorise, type Projet } from '../../lib/projets';
+
+interface Props {
+  projet: Projet;
+  numero?: string;
+  /** Libellé de cadre court (accueil) ou complet (page Réalisations). */
+  cadreCourt?: boolean;
+  titreNiveau?: 'h2' | 'h3';
+}
+const { projet, numero, cadreCourt = true, titreNiveau = 'h3' } = Astro.props;
+const d = projet.data;
+const vignette = await vignetteProjet(projet);
+const Titre = titreNiveau;
+const libelleCadre = cadreCourt ? t.commun.cadres_court[d.cadre] : t.commun.cadres[d.cadre];
+---
+
+<article class="carte-projet">
+  <a href={lien(`/realisations/${slug(projet)}/`)} class="carte-projet__lien">
+    <ImagePlan
+      image={vignette?.image ?? null}
+      alt={vignette?.alt ?? d.titre}
+      ratio="4 / 3"
+      sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 380px"
+      class="carte-projet__image"
+    />
+    <Titre class="d3 carte-projet__titre">{d.titre_court ?? d.titre}</Titre>
+  </a>
+  {!estAutorise(projet) && <div class="carte-projet__signal"><Signalement texte={t.commun.signalements.projet_non_autorise} /></div>}
+  <Cartouche
+    colonnes="auto 1fr 1fr"
+    cellules={[
+      { valeur: numero ?? d.numero, num: true },
+      { label: t.accueil.realisations.cadre, valeur: libelleCadre },
+      { label: t.accueil.realisations.outil_statut, valeur: `${d.outils.join(', ')}, ${d.statut.toLowerCase()}` },
+    ]}
+  />
+</article>
+
+<style>
+  .carte-projet {
+    border: var(--cadre-fin);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--enb-blanc);
+  }
+  .carte-projet__lien {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .carte-projet__lien :global(.carte-projet__image) {
+    border-bottom: var(--cadre-fin);
+  }
+  .carte-projet__titre {
+    padding: 16px 12px;
+    font-size: 17px;
+    flex: 1;
+  }
+  .carte-projet__lien:hover .carte-projet__titre {
+    text-decoration: underline;
+  }
+  .carte-projet__lien:focus-visible .carte-projet__titre {
+    background: var(--enb-jaune);
+  }
+  .carte-projet__signal {
+    padding: 0 12px 12px;
+  }
+  .carte-projet :global(.cartouche .num) {
+    font-size: 15px;
+    padding-top: 6px;
+  }
+</style>

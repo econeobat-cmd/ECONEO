@@ -45,3 +45,7 @@ docs/captures/_tmp/
 # Retirer la ligne correspondante une fois l'accord écrit archivé (voir docs/INFORMATIONS_MANQUANTES.md).
 src/content/projets/maison-adaptation-gablok/*.png
 src/content/projets/reseaux-sous-dallage/*.png
+
+# Sortie du test d exclusion (jamais publiable)
+.test-production/
+.controle-pages.json

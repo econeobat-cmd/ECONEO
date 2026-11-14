@@ -1,0 +1,78 @@
+---
+// Comparateur avant/après : deux images de même cadrage, poignée glissable et pilotable au clavier
+// (curseur natif). Sans JavaScript, les deux images s'affichent l'une sous l'autre.
+// VALIDÉ ; aucun couple source/résultat autorisé à ce jour : utilisé seulement si `avant_apres` est renseigné.
+import ImagePlan from '../ui/ImagePlan.astro';
+import type { ImageMetadata } from 'astro';
+import t from '../../i18n';
+
+interface Props {
+  avant: ImageMetadata | null;
+  apres: ImageMetadata | null;
+  legende: string;
+}
+const { avant, apres, legende } = Astro.props;
+const f = t.realisations.fiche;
+---
+
+<figure class="comparateur" data-comparateur>
+  <div class="comparateur__cadre figure-plan">
+    <div class="comparateur__apres"><ImagePlan image={apres} alt={f.apres} sizes="(max-width: 1200px) 100vw, 1150px" /></div>
+    <div class="comparateur__avant"><ImagePlan image={avant} alt={f.avant} sizes="(max-width: 1200px) 100vw, 1150px" /></div>
+    <span class="comparateur__trait" aria-hidden="true"></span>
+  </div>
+  <div class="comparateur__commande">
+    <span class="lab">{f.avant}</span>
+    <input type="range" min="0" max="100" value="50" step="1" aria-label={f.comparateur_aria} data-comparateur-curseur />
+    <span class="lab">{f.apres}</span>
+  </div>
+  <figcaption class="legende">{legende}</figcaption>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-comparateur]').forEach((racine) => {
+    racine.classList.add('comparateur--actif');
+    const curseur = racine.querySelector<HTMLInputElement>('[data-comparateur-curseur]');
+    const maj = () => racine.style.setProperty('--position', `${curseur?.value ?? 50}%`);
+    curseur?.addEventListener('input', maj);
+    maj();
+  });
+</script>
+
+<style>
+  .comparateur__commande {
+    display: none;
+  }
+  .comparateur__cadre {
+    display: grid;
+    gap: 8px;
+  }
+  :global(.comparateur--actif) .comparateur__cadre {
+    position: relative;
+    display: block;
+  }
+  :global(.comparateur--actif) .comparateur__avant {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(0 calc(100% - var(--position, 50%)) 0 0);
+  }
+  :global(.comparateur--actif) .comparateur__trait {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--position, 50%);
+    width: 1.5px;
+    background: var(--enb-noir);
+  }
+  :global(.comparateur--actif) .comparateur__commande {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 8px;
+  }
+  .comparateur__commande input {
+    flex: 1;
+    min-height: var(--cible-min);
+    accent-color: var(--enb-noir);
+  }
+</style>

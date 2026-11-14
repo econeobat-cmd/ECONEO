@@ -1,0 +1,171 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../components/layout/BaseLayout.astro';
+import PrestationDetail from '../components/prestations/PrestationDetail.astro';
+import { lien } from '../config/site';
+import t from '../i18n';
+import Signalement from '../components/ui/Signalement.astro';
+
+const p = t.prestations;
+const prestations = (await getCollection('prestations')).sort((a, b) => a.data.ordre - b.data.ordre);
+const commandables = prestations.filter((x) => x.data.commandable);
+const energyplus = prestations.find((x) => x.data.code === 'energyplus');
+---
+
+<BaseLayout titre={t.seo.prestations.titre} description={t.seo.prestations.description}>
+  <div class="conteneur">
+    <header class="entete-page">
+      <h1 class="d1">{p.d1}</h1>
+      <p class="d2">{p.d2}</p>
+      <div class="commander">
+        <h2 class="lab">{p.commander_titre}</h2>
+        <p class="txt">{p.commander}</p>
+      </div>
+      <nav aria-label={p.sommaire_aria} class="sommaire">
+        <ul role="list">
+          {
+            prestations.map((x) => (
+              <li>
+                <a href={`#${x.data.code}`}>
+                  <span class="num">{x.data.numero}</span> {x.data.titre_court}
+                </a>
+              </li>
+            ))
+          }
+          <li><a href="#hors-perimetre">{p.hors_perimetre_titre}</a></li>
+          <li><a href="#faq">{p.faq_titre}</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    {commandables.map((x) => <PrestationDetail prestation={x} />)}
+
+    {
+      energyplus && (
+        <section class="section energyplus" id="energyplus" aria-labelledby="titre-energyplus">
+          <header class="energyplus__entete">
+            <span class="num">{energyplus.data.numero}</span>
+            <h2 id="titre-energyplus" class="d3">
+              {energyplus.data.titre}
+            </h2>
+            <span class="etiquette">{p.en_developpement}</span>
+          </header>
+          <div class="energyplus__corps">
+            <p class="txt">{energyplus.data.description}</p>
+            <p class="liens-secondaires">
+              <a href={lien('/expertise-methode/#etudes')}>{p.energyplus_lien_expertise}</a>
+              <a href={lien('/demande/?prestation=autre')}>{p.energyplus_lien_demande}</a>
+            </p>
+          </div>
+        </section>
+      )
+    }
+
+    <section class="section hors-perimetre" id="hors-perimetre" aria-labelledby="titre-hors">
+      <h2 id="titre-hors" class="d3">{p.hors_perimetre_titre}</h2>
+      <p class="txt">{p.hors_perimetre}</p>
+    </section>
+
+    <section class="section" id="faq" aria-labelledby="titre-faq">
+      <h2 id="titre-faq" class="d2">{p.faq_titre}</h2>
+      <Signalement texte={p.faq_statut} />
+      <div class="faq">
+        {
+          p.faq.map((q) => (
+            <details class="question">
+              <summary>{q.q}</summary>
+              <p class="reponse">{q.r}</p>
+            </details>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="section appel" aria-labelledby="appel-prestations">
+      <div>
+        <h2 id="appel-prestations" class="d2">{t.accueil.appel.d2}</h2>
+        <p>{t.accueil.appel.texte}</p>
+      </div>
+      <a href={lien('/demande/')} class="bouton bouton--principal">{t.commun.bouton_principal}</a>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .commander {
+    border-left: var(--cadre);
+    padding-left: 16px;
+    display: grid;
+    gap: 6px;
+  }
+  .sommaire ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 24px;
+    border-top: var(--filet);
+    border-bottom: var(--filet);
+    font-size: 15px;
+  }
+  .sommaire a {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    min-height: var(--cible-min);
+    text-decoration: none;
+  }
+  .sommaire a:hover {
+    text-decoration: underline;
+  }
+  .sommaire .num {
+    font-size: 13px;
+  }
+  .energyplus {
+    border: var(--cadre-fin);
+    border-style: dashed;
+    scroll-margin-top: 24px;
+  }
+  .energyplus__entete {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 16px;
+    padding: 16px 24px;
+    border-bottom: var(--filet);
+  }
+  .energyplus__corps {
+    padding: 24px;
+    display: grid;
+    gap: 12px;
+  }
+  .liens-secondaires {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 24px;
+  }
+  .liens-secondaires a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--cible-min);
+  }
+  .hors-perimetre {
+    border-top: var(--cadre);
+    padding-top: 16px;
+    display: grid;
+    gap: 8px;
+    scroll-margin-top: 24px;
+  }
+  #faq {
+    display: grid;
+    gap: 16px;
+    scroll-margin-top: 24px;
+  }
+  .faq {
+    border-top: var(--cadre-fin);
+  }
+  @media (max-width: 640px) {
+    .energyplus__entete,
+    .energyplus__corps {
+      padding-inline: 16px;
+    }
+  }
+</style>

@@ -22,10 +22,15 @@ export default defineConfig({
   integrations: [
     controlePublication(lire('PUBLIC_STAGE', 'local')),
     sitemap({
-      filter: (page) => !page.includes('/demande/merci/'),
+      filter: (page) => !page.includes('/demande/merci/') && !page.includes('/apercu-accueil/'),
     }),
   ],
   image: {
     layout: 'constrained',
+  },
+  // Scripts toujours en fichiers externes : compatible avec la CSP script-src 'self' (aucun script en ligne).
+  vite: {
+    build: { assetsInlineLimit: 0 },
+    environments: { client: { build: { assetsInlineLimit: 0 } } },
   },
 });

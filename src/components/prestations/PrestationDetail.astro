@@ -1,0 +1,164 @@
+---
+// Détail d'une prestation commandable (redessin 2D, maquette Revit) sur la page Prestations.
+import TableauFormules from './TableauFormules.astro';
+import { lien } from '../../config/site';
+import t from '../../i18n';
+import { lienFiverr } from '../../lib/offres';
+import type { CollectionEntry } from 'astro:content';
+import Signalement from '../ui/Signalement.astro';
+
+interface Props {
+  prestation: CollectionEntry<'prestations'>;
+}
+const d = Astro.props.prestation.data;
+const p = t.prestations;
+const fiverr = lienFiverr(d.code);
+---
+
+<section class="prestation section" id={d.code} aria-labelledby={`titre-${d.code}`}>
+  <header class="prestation__entete">
+    <span class="num">{d.numero}</span>
+    <h2 id={`titre-${d.code}`} class="d3">{d.titre}</h2>
+  </header>
+
+  <div class="prestation__corps">
+    <div class="prestation__intro">
+      {d.titre_d2 && <p class="d2 prestation__d2">{d.titre_d2}</p>}
+      <p class="txt">{d.description}</p>
+    </div>
+
+    <div class="prestation__echange">
+      <div>
+        <h3 class="lab">{p.fournissez}</h3>
+        <p>{d.fournissez}</p>
+      </div>
+      <div>
+        <h3 class="lab">{p.recevez}</h3>
+        <p>{d.recevez}</p>
+      </div>
+    </div>
+
+    <div class="prestation__details">
+      {
+        d.livrables.length > 0 && (
+          <div>
+            <h3 class="lab">{p.livrables}</h3>
+            <ul class="prestation__liste">
+              {d.livrables.map((l) => (
+                <li>{l}</li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+      {
+        d.inclus && d.inclus_titre && (
+          <div>
+            <h3 class="lab">{p[d.inclus_titre]}</h3>
+            <p>{d.inclus}</p>
+          </div>
+        )
+      }
+      {
+        d.exclus && d.exclus_titre && (
+          <div>
+            <h3 class="lab">{p[d.exclus_titre]}</h3>
+            <p>{d.exclus}</p>
+          </div>
+        )
+      }
+      {
+        d.precision && d.precision_titre && (
+          <div>
+            <h3 class="lab">{p[d.precision_titre]}</h3>
+            <p>{d.precision}</p>
+          </div>
+        )
+      }
+    </div>
+
+    <div class="prestation__formules">
+      <h3 class="d3">{p.formules}</h3>
+      <TableauFormules code={d.code} titre={d.titre} />
+      {d.note_formules && <p class="note prestation__note">{d.note_formules}</p>}
+    </div>
+
+    <div class="prestation__sur-mesure">
+      <h3 class="d3">{p.sur_mesure}</h3>
+      <p><strong>{p.sur_mesure_prix}.</strong> {d.sur_mesure}</p>
+    </div>
+
+    <div class="boutons">
+      <a href={lien(`/demande/?prestation=${d.code}`)} class="bouton bouton--principal">{p.bouton_proposition}</a>
+      <a href={fiverr.href} class="bouton bouton--secondaire" rel="noopener" target="_blank">
+        {p.bouton_fiverr}<span class="sr-only"> {t.commun.nouvel_onglet}</span>
+      </a>
+      {!fiverr.direct && <Signalement texte={p.lien_fiverr_profil} />}
+    </div>
+  </div>
+</section>
+
+<style>
+  .prestation {
+    border: var(--cadre);
+    scroll-margin-top: 24px;
+  }
+  .prestation__entete {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    background: var(--enb-fond-clair);
+    border-bottom: var(--cadre-fin);
+    padding: 16px 24px;
+  }
+  .prestation__corps {
+    padding: 24px;
+    display: grid;
+    gap: 32px;
+  }
+  .prestation__intro {
+    display: grid;
+    gap: 16px;
+  }
+  .prestation__d2 {
+    font-size: clamp(22px, 2.6vw, 30px);
+    max-width: 26em;
+  }
+  .prestation__echange {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px 32px;
+    border-top: var(--filet);
+    border-bottom: var(--filet);
+    padding: 16px 0;
+  }
+  .prestation__echange .lab,
+  .prestation__details .lab {
+    margin-bottom: 6px;
+  }
+  .prestation__details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px 32px;
+    font-size: 16px;
+  }
+  .prestation__liste {
+    padding-left: 1.1em;
+    display: grid;
+    gap: 4px;
+  }
+  .prestation__formules,
+  .prestation__sur-mesure {
+    display: grid;
+    gap: 12px;
+  }
+  .prestation__note {
+    max-width: var(--ligne-max);
+  }
+  @media (max-width: 640px) {
+    .prestation__entete,
+    .prestation__corps {
+      padding-inline: 16px;
+    }
+  }
+</style>

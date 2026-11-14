@@ -1,0 +1,215 @@
+---
+// Accueil, composition A « Planche » (À CONFIRMER). Contenu identique à B, organisation différente.
+// Jaune : une seule fois sur le premier écran (« document source contrôlé »).
+import Planche from './Planche.astro';
+import PrestationCarte from './PrestationCarte.astro';
+import EtudesLigne from './EtudesLigne.astro';
+import AppelFinal from './AppelFinal.astro';
+import ProjectCard from '../projets/ProjectCard.astro';
+import Cartouche from '../ui/Cartouche.astro';
+import Logo from '../ui/Logo.astro';
+import { lien, DELAI_REPONSE } from '../../config/site';
+import t from '../../i18n';
+import { marquer } from '../../lib/texte';
+import { planche as chargerPlanche, prestationsTriees } from '../../lib/accueil';
+import { projetsAccueil } from '../../lib/projets';
+
+const a = t.accueil;
+const laPlanche = await chargerPlanche();
+const prestations = (await prestationsTriees()).filter((p) => p.data.commandable);
+const projets = await projetsAccueil(3);
+const c = a.planche.cartouche;
+---
+
+<div class="conteneur">
+  <section class="planche" aria-labelledby="titre-accueil">
+    <div class="planche__grille">
+      <div class="planche__texte">
+        <p class="lab">{a.lab}</p>
+        <h1 id="titre-accueil" class="d1 planche__d1">{a.d1}</h1>
+        <p class="d2 planche__d2" set:html={marquer(a.d2)} />
+        <p class="txt planche__txt">{a.texte}</p>
+        <div class="boutons">
+          <a href={lien('/demande/')} class="bouton bouton--principal">{t.commun.bouton_principal}</a>
+          <a href={lien('/realisations/')} class="bouton bouton--secondaire">{t.commun.bouton_secondaire}</a>
+        </div>
+      </div>
+      <Planche planche={laPlanche} />
+    </div>
+    <Cartouche
+      class="planche__cartouche"
+      logo
+      cellules={[
+        { label: c.objet_label, valeur: c.objet },
+        { label: c.planche_label, valeur: c.planche, num: true },
+        { label: c.indice_label, valeur: c.indice, num: true },
+        { label: c.reponse_label, valeur: DELAI_REPONSE.court },
+      ]}
+    >
+      <Logo slot="logo" hauteur={24} />
+    </Cartouche>
+  </section>
+
+  <section class="section" aria-labelledby="titre-prestations">
+    <div class="entete-section">
+      <div>
+        <span class="lab">{a.prestations.lab}</span>
+        <h2 id="titre-prestations" class="d2">{a.prestations.d2}</h2>
+      </div>
+    </div>
+    <div class="grille-2">
+      {prestations.map((p) => <PrestationCarte prestation={p} />)}
+    </div>
+    <p class="note hors">{a.prestations.hors_perimetre}</p>
+  </section>
+
+  <section class="section" aria-labelledby="titre-realisations">
+    <div class="entete-section">
+      <div>
+        <span class="lab">{a.realisations.lab}</span>
+        <h2 id="titre-realisations" class="d2">{a.realisations.d2}</h2>
+      </div>
+      <a href={lien('/realisations/')} class="lien-fort">{a.realisations.toutes}</a>
+    </div>
+    <ul role="list" class="grille-3">
+      {
+        projets.map((p, i) => (
+          <li>
+            <ProjectCard projet={p} numero={String(i + 1).padStart(2, '0')} />
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="section" aria-labelledby="titre-methode">
+    <div class="entete-section">
+      <div>
+        <span class="lab">{a.methode.lab}</span>
+        <h2 id="titre-methode" class="d2">{a.methode.d2}</h2>
+      </div>
+    </div>
+    <ol role="list" class="methode-cadre">
+      {
+        a.methode.etapes.map((etape, i) => (
+          <li>
+            <span class="num">{i + 1}</span>
+            <p>{etape}</p>
+          </li>
+        ))
+      }
+    </ol>
+    <EtudesLigne />
+  </section>
+
+  <AppelFinal />
+</div>
+
+<style>
+  .planche {
+    border: var(--cadre);
+    margin-top: 8px;
+  }
+  .planche__grille {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 32px;
+    padding: clamp(20px, 4vw, 40px);
+    align-items: center;
+  }
+  .planche__texte {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
+  }
+  .planche__d1 {
+    font-size: clamp(36px, 4.6vw, 60px);
+  }
+  .planche__d2 {
+    font-size: clamp(22px, 2.5vw, 30px);
+    line-height: 1.15;
+  }
+  .planche__txt {
+    max-width: 34em;
+  }
+  .planche :global(.planche__cartouche) {
+    border-top: var(--cadre);
+    grid-template-columns: 1fr 1.2fr 1fr 1fr 1fr;
+  }
+  .planche :global(.planche__cartouche > *) {
+    padding: 10px 16px;
+  }
+  .grille-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    gap: 24px;
+  }
+  .hors {
+    margin-top: 16px;
+  }
+  .grille-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 24px;
+  }
+  .grille-3 > li {
+    display: flex;
+  }
+  .grille-3 > li > :global(*) {
+    flex: 1;
+  }
+  .methode-cadre {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border: var(--cadre);
+    margin-bottom: 16px;
+  }
+  .methode-cadre li {
+    padding: 20px 16px;
+    border-right: var(--filet);
+    display: grid;
+    gap: 12px;
+    align-content: start;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .methode-cadre li:last-child {
+    border-right: 0;
+  }
+  .methode-cadre .num {
+    font-size: 26px;
+  }
+  @media (max-width: 860px) {
+    .planche__grille {
+      grid-template-columns: 1fr;
+    }
+    .planche :global(.planche__cartouche) {
+      grid-template-columns: 1fr 1fr;
+    }
+    .planche :global(.planche__cartouche > *) {
+      border-bottom: var(--filet);
+    }
+    .methode-cadre {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .methode-cadre li:nth-child(2) {
+      border-right: 0;
+    }
+    .methode-cadre li:nth-child(-n + 2) {
+      border-bottom: var(--filet);
+    }
+  }
+  @media (max-width: 480px) {
+    .methode-cadre {
+      grid-template-columns: 1fr;
+    }
+    .methode-cadre li {
+      border-right: 0;
+      border-bottom: var(--filet);
+    }
+    .methode-cadre li:last-child {
+      border-bottom: 0;
+    }
+  }
+</style>

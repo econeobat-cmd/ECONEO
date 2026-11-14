@@ -1,0 +1,264 @@
+---
+// Fiche projet : gabarit unique alimenté par src/content/projets/<slug>/index.md.
+import BaseLayout from '../../components/layout/BaseLayout.astro';
+import Cartouche from '../../components/ui/Cartouche.astro';
+import ImagePlan from '../../components/ui/ImagePlan.astro';
+import Signalement from '../../components/ui/Signalement.astro';
+import BeforeAfter from '../../components/projets/BeforeAfter.astro';
+import { lien } from '../../config/site';
+import t from '../../i18n';
+import { marquer, remplir } from '../../lib/texte';
+import { projetsPublies, slug, imagesProjet, projetSuivant, estAutorise, chargerImage, type Projet } from '../../lib/projets';
+
+export async function getStaticPaths() {
+  const projets = await projetsPublies();
+  return projets.map((projet) => ({ params: { slug: slug(projet) }, props: { projet } }));
+}
+
+interface Props {
+  projet: Projet;
+}
+const { projet } = Astro.props;
+const d = projet.data;
+const f = t.realisations.fiche;
+const libelleCadre = t.commun.cadres[d.cadre];
+const images = await imagesProjet(projet);
+const suivant = await projetSuivant(projet);
+const avantApres = d.avant_apres
+  ? {
+      avant: await chargerImage(slug(projet), d.avant_apres.avant),
+      apres: await chargerImage(slug(projet), d.avant_apres.apres),
+      legende: d.avant_apres.legende,
+    }
+  : null;
+
+const blocs = [
+  { titre: f.contexte, texte: d.contexte },
+  { titre: f.problematique, texte: d.problematique },
+  { titre: f.demarche, texte: d.demarche },
+  { titre: f.role, texte: d.role },
+].filter((b) => b.texte);
+const description = (d.problematique && !d.problematique.startsWith('[') ? d.problematique : d.contexte ?? d.cadre_detail).slice(0, 160);
+---
+
+<BaseLayout titre={`${d.titre}${t.seo.projet_suffixe}`} description={description}>
+  <article class="conteneur fiche">
+    <header class="fiche__entete">
+      <p class="lab"><a href={lien('/realisations/')}>{f.retour}</a></p>
+      <div class="fiche__cartouche">
+        <div class="fiche__titre-bloc">
+          <span class="num fiche__numero">{d.numero}</span>
+          <h1 class="d2">{d.titre}</h1>
+        </div>
+        <Cartouche
+          cellules={[
+            { label: f.cadre, valeur: libelleCadre },
+            { label: f.outils, valeur: d.outils.join(', ') },
+            { label: f.annee, valeur: d.annee },
+            { label: f.statut, valeur: d.statut },
+          ]}
+        />
+      </div>
+      <p class="note fiche__cadre-detail">{d.cadre_detail}</p>
+      {!estAutorise(projet) && <Signalement forme="bloc" texte={`${t.commun.signalements.projet_non_autorise} ${d.autorisation_note}`} />}
+    </header>
+
+    <div class="fiche__corps">
+      <div class="fiche__texte">
+        {
+          blocs.map((b) => (
+            <section class="fiche__bloc">
+              <h2 class="lab">{b.titre}</h2>
+              <p class="txt" set:html={marquer(b.texte)} />
+            </section>
+          ))
+        }
+        {
+          d.livrables.length > 0 && (
+            <section class="fiche__bloc">
+              <h2 class="lab">{f.livrables}</h2>
+              <ul class="txt fiche__liste">
+                {d.livrables.map((l) => (
+                  <li>{l}</li>
+                ))}
+              </ul>
+              {d.chiffres && <p class="note">{d.chiffres}</p>}
+            </section>
+          )
+        }
+        {
+          d.resultat && (
+            <section class="fiche__bloc">
+              <h2 class="lab">{f.resultat}</h2>
+              <p class="txt" set:html={marquer(d.resultat)} />
+            </section>
+          )
+        }
+        {
+          d.commentaire && (
+            <section class="fiche__bloc">
+              <h2 class="lab">{f.commentaire}</h2>
+              <p class="txt" set:html={marquer(d.commentaire)} />
+            </section>
+          )
+        }
+        {
+          d.temps_passe && (
+            <section class="fiche__bloc">
+              <h2 class="lab">{f.temps}</h2>
+              <p class="txt">{d.temps_passe}</p>
+            </section>
+          )
+        }
+        {
+          d.equipe && (
+            <section class="fiche__bloc">
+              <h2 class="lab">{f.equipe}</h2>
+              <p class="txt">{d.equipe}</p>
+            </section>
+          )
+        }
+      </div>
+    </div>
+
+    {
+      (images.length > 0 || avantApres) && (
+        <section class="section fiche__visuels" aria-labelledby="visuels">
+          <h2 id="visuels" class="d3">
+            {f.visuels}
+          </h2>
+          {avantApres && <BeforeAfter {...avantApres} />}
+          <div class="galerie">
+            {images.map((img, i) => (
+              <figure class:list={['galerie__figure', { 'galerie__figure--large': i === 0 }]}>
+                <div class="figure-plan">
+                  <ImagePlan
+                    image={img.image}
+                    alt={img.alt}
+                    sizes={i === 0 ? '(max-width: 1200px) 100vw, 1150px' : '(max-width: 760px) 100vw, 570px'}
+                    largeurs={i === 0 ? [600, 1150, 1800] : [400, 800, 1150]}
+                    chargement={i === 0 ? 'eager' : 'lazy'}
+                  />
+                </div>
+                <figcaption class="legende">
+                  {img.legende} {remplir(f.legende_cadre, { cadre: libelleCadre })}
+                </figcaption>
+                {img.autorisation !== 'confirmee' && (
+                  <Signalement texte={remplir(t.commun.signalements.image_non_autorisee, { raison: img.note ?? d.autorisation_note })} />
+                )}
+              </figure>
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    <section class="section appel" aria-labelledby="appel-fiche">
+      <div>
+        <h2 id="appel-fiche" class="d2">{f.demande_titre}</h2>
+        <p>{f.demande_texte}</p>
+      </div>
+      <a href={lien('/demande/')} class="bouton bouton--principal">{t.commun.bouton_principal}</a>
+    </section>
+
+    {
+      suivant && (
+        <nav class="fiche__suivant" aria-label={f.suivant}>
+          <span class="lab">{f.suivant}</span>
+          <a href={lien(`/realisations/${slug(suivant)}/`)} class="d3">
+            <span class="num">{suivant.data.numero}</span> {suivant.data.titre}
+          </a>
+        </nav>
+      )
+    }
+  </article>
+</BaseLayout>
+
+<style>
+  .fiche__entete {
+    padding-top: 40px;
+    display: grid;
+    gap: 16px;
+  }
+  .fiche__entete .lab a {
+    color: var(--enb-gris);
+  }
+  .fiche__cartouche {
+    border: var(--cadre);
+  }
+  .fiche__titre-bloc {
+    display: flex;
+    gap: 16px;
+    align-items: baseline;
+    padding: 20px;
+    background: var(--enb-fond-clair);
+  }
+  .fiche__numero {
+    font-size: 24px;
+  }
+  .fiche__cadre-detail {
+    max-width: var(--ligne-max);
+  }
+  .fiche__corps {
+    margin-top: 48px;
+  }
+  .fiche__texte {
+    display: grid;
+    gap: 32px;
+    max-width: 760px;
+  }
+  .fiche__bloc {
+    display: grid;
+    gap: 8px;
+    border-top: var(--filet);
+    padding-top: 16px;
+  }
+  .fiche__liste {
+    padding-left: 1.2em;
+    display: grid;
+    gap: 4px;
+  }
+  .fiche__visuels {
+    display: grid;
+    gap: 24px;
+  }
+  .galerie {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 24px;
+  }
+  .galerie__figure--large {
+    grid-column: 1 / -1;
+  }
+  .galerie__figure {
+    display: grid;
+    gap: 4px;
+    align-content: start;
+  }
+  .fiche__suivant {
+    margin-top: 48px;
+    border-top: var(--cadre);
+    padding-top: 16px;
+    display: grid;
+    gap: 8px;
+  }
+  .fiche__suivant a {
+    text-decoration: none;
+    display: inline-flex;
+    gap: 12px;
+    align-items: baseline;
+    min-height: var(--cible-min);
+  }
+  .fiche__suivant a:hover {
+    text-decoration: underline;
+  }
+  @media (max-width: 760px) {
+    .galerie {
+      grid-template-columns: 1fr;
+    }
+    .fiche__titre-bloc {
+      padding: 16px;
+      gap: 12px;
+    }
+  }
+</style>

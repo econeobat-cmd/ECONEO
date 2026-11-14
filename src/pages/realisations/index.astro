@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../../components/layout/BaseLayout.astro';
+import ProjectCard from '../../components/projets/ProjectCard.astro';
+import { lien } from '../../config/site';
+import t from '../../i18n';
+import { projetsParCadre } from '../../lib/projets';
+
+const r = t.realisations;
+const groupes = await projetsParCadre();
+---
+
+<BaseLayout titre={t.seo.realisations.titre} description={t.seo.realisations.description}>
+  <div class="conteneur">
+    <header class="entete-page">
+      <h1 class="d1">{r.d1}</h1>
+      <p class="d2">{r.d2}</p>
+      <p class="txt">{r.texte}</p>
+    </header>
+
+    {
+      groupes.map(({ cadre, projets }) => (
+        <section class="section" aria-labelledby={`groupe-${cadre}`}>
+          <div class="entete-section groupe__entete">
+            <h2 id={`groupe-${cadre}`} class="d3">
+              {r.groupes[cadre]} <span class="note">({projets.length})</span>
+            </h2>
+          </div>
+          {projets.length ? (
+            <ul role="list" class="grille-projets">
+              {projets.map((p) => (
+                <li>
+                  <ProjectCard projet={p} cadreCourt={false} />
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p class="note">{r.groupe_vide}</p>
+          )}
+        </section>
+      ))
+    }
+
+    <section class="section appel" aria-labelledby="appel-realisations">
+      <div>
+        <h2 id="appel-realisations" class="d2">{r.fiche.demande_titre}</h2>
+        <p>{r.fiche.demande_texte}</p>
+      </div>
+      <a href={lien('/demande/')} class="bouton bouton--principal">{t.commun.bouton_principal}</a>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .groupe__entete {
+    border-bottom: var(--cadre);
+    padding-bottom: 8px;
+  }
+  .grille-projets {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+  }
+  .grille-projets > li {
+    display: flex;
+  }
+  .grille-projets > li > :global(*) {
+    flex: 1;
+  }
+</style>

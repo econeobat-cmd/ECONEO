@@ -1,0 +1,12 @@
+---
+// Étiquette de cadre de projet : texte LAB dans une capsule à filet noir, sans couleur.
+import t from '../../i18n';
+import type { Cadre } from '../../lib/projets';
+
+interface Props {
+  cadre: Cadre;
+}
+const { cadre } = Astro.props;
+---
+
+<span class="etiquette">{t.commun.cadres[cadre]}</span>

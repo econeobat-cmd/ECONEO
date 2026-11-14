@@ -1,0 +1,13 @@
+---
+import { lien, DELAI_REPONSE } from '../../config/site';
+import t from '../../i18n';
+const a = t.accueil.appel;
+---
+
+<section class="section appel" aria-labelledby="appel-final">
+  <div>
+    <h2 id="appel-final" class="d2">{a.d2}</h2>
+    <p>{a.texte} {DELAI_REPONSE.long}.</p>
+  </div>
+  <a href={lien('/demande/')} class="bouton bouton--principal">{t.commun.bouton_principal}</a>
+</section>

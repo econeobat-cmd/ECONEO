@@ -11,7 +11,10 @@
     "check:links": "node scripts/check-links.mjs",
     "check:publication": "node scripts/check-publication.mjs",
     "test:formulaire": "node scripts/test-formulaire.mjs",
-    "mock:apps-script": "node scripts/mock-apps-script.mjs"
+    "mock:apps-script": "node scripts/mock-apps-script.mjs",
+    "test:exclusion": "node scripts/test-exclusion.mjs",
+    "check:pages": "node scripts/controle-pages.mjs",
+    "captures": "node scripts/controle-pages.mjs --captures"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.5",

@@ -1,0 +1,28 @@
+{
+  "_statut": "Composition A (Planche) : extrait de plan et repères. Positions x et y en pourcentage de l'image. Recadrage mobile (I22) PROVISOIRE, à valider avec Yanis.",
+  "planche": {
+    "projet": "maison-adaptation-gablok",
+    "image": "gablok_rdc.png",
+    "alt": "Extrait du plan du rez-de-chaussée d'une maison adaptée au système Gablok, avec cotations et axes.",
+    "legende": "Mission client, adaptation d'une maison au système Gablok, plan du RDC (extrait).",
+    "reperes": [
+      { "x": 40, "y": 7, "texte": "Cotations reprises du document source et vérifiées." },
+      { "x": 5, "y": 34, "texte": "Axes et trame du projet reportés avant le dessin." },
+      { "x": 80, "y": 23, "texte": "Réserves du document conservées : sections sous réserve de l'étude ingénieur." }
+    ],
+    "recadrage_mobile": { "x0": 0, "y0": 0, "x1": 1, "y1": 0.62 }
+  },
+  "planche_repli": {
+    "_statut": "PROVISOIRE : image et repères de remplacement utilisés tant que l'extrait Gablok n'est pas autorisé (production). Textes tirés de la description du projet 03, à valider par Yanis.",
+    "projet": "batiment-s-maquette-revit",
+    "image": "bats_coupe-3d_final.png",
+    "alt": "Vue 3D coupée de la maquette Revit du Bâtiment S : niveaux, cloisons, toiture et escalier.",
+    "legende": "Travail de formation, Bâtiment S, vue 3D coupée de la maquette Revit (projet universitaire).",
+    "reperes": [
+      { "x": 55, "y": 16, "texte": "Toitures modélisées d'après les plans du projet." },
+      { "x": 6, "y": 46, "texte": "Niveaux et planchers reportés depuis les plans." },
+      { "x": 84, "y": 84, "texte": "Escaliers et garde-corps modélisés." }
+    ],
+    "recadrage_mobile": null
+  }
+}

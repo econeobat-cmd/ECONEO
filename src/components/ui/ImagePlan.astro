@@ -1,0 +1,82 @@
+---
+// Image de projet optimisée (AVIF, WebP) ou emplacement vide si le fichier n'est pas disponible.
+// Les plans ne sont jamais recolorés ni retouchés.
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import t from '../../i18n';
+
+interface Props {
+  image: ImageMetadata | null;
+  alt: string;
+  /** Rapport largeur/hauteur imposé (ex. 4/3) : l'image est cadrée sans déformation. */
+  ratio?: string;
+  sizes?: string;
+  largeurs?: number[];
+  chargement?: 'lazy' | 'eager';
+  ajuster?: 'cover' | 'contain';
+  class?: string;
+}
+const {
+  image,
+  alt,
+  ratio,
+  sizes = '(max-width: 640px) 100vw, 600px',
+  largeurs = [400, 800, 1200],
+  chargement = 'lazy',
+  ajuster = 'contain',
+  class: classe,
+} = Astro.props;
+const largeursUtiles = image ? largeurs.filter((l) => l <= image.width).concat(image.width < Math.max(...largeurs) ? [image.width] : []) : [];
+---
+
+<div class:list={['image-plan', classe, { 'image-plan--ratio': ratio, 'image-plan--cover': ajuster === 'cover' }]} style={ratio ? `aspect-ratio: ${ratio}` : undefined}>
+  {
+    image ? (
+      <Picture
+        src={image}
+        alt={alt}
+        formats={['avif', 'webp']}
+        fallbackFormat="webp"
+        widths={[...new Set(largeursUtiles)]}
+        sizes={sizes}
+        loading={chargement}
+        decoding="async"
+        layout="none"
+      />
+    ) : (
+      <div class="image-plan__vide" role="img" aria-label={alt}>
+        <span class="lab">{t.realisations.sans_image}</span>
+      </div>
+    )
+  }
+</div>
+
+<style>
+  .image-plan {
+    position: relative;
+    background: var(--enb-blanc);
+    overflow: hidden;
+  }
+  .image-plan :global(picture),
+  .image-plan :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .image-plan--ratio :global(picture),
+  .image-plan--ratio :global(img) {
+    height: 100%;
+    object-fit: contain;
+  }
+  .image-plan--cover :global(img) {
+    object-fit: cover;
+  }
+  .image-plan__vide {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    min-height: 160px;
+    background: var(--enb-fond-clair);
+  }
+</style>

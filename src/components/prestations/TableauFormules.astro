@@ -1,0 +1,88 @@
+---
+// Tableau des trois formules Fiverr d'une prestation. Données : src/data/offres.json.
+import Signalement from '../ui/Signalement.astro';
+import t from '../../i18n';
+import { offre, prixFormate, prixAConfirmer, dateVerification } from '../../lib/offres';
+import { remplir } from '../../lib/texte';
+
+interface Props {
+  code: string;
+  titre: string;
+}
+const { code, titre } = Astro.props;
+const o = offre(code);
+const p = t.prestations;
+---
+
+{
+  o && (
+    <div class="formules">
+      <div class="tableau-conteneur">
+        <table class="tableau">
+          <caption class="sr-only">
+            {p.formules} : {titre}
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">
+                <span class="sr-only">{p.formule_col}</span>
+              </th>
+              {o.formules.map((f) => (
+                <th scope="col">{f.nom}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {o.caracteristiques.map((c) => (
+              <tr>
+                <th scope="row">{c.libelle}</th>
+                {c.valeurs.map((v) => (
+                  <td>{v}</td>
+                ))}
+              </tr>
+            ))}
+            <tr>
+              <th scope="row">{p.revisions}</th>
+              {o.formules.map((f) => (
+                <td>{f.revisions}</td>
+              ))}
+            </tr>
+            <tr>
+              <th scope="row">{p.delai}</th>
+              {o.formules.map((f) => (
+                <td>{remplir(p.delai_valeur, { n: f.delai_jours })}</td>
+              ))}
+            </tr>
+            <tr class="formules__prix">
+              <th scope="row">{p.prix}</th>
+              {o.formules.map((f) => (
+                <td>
+                  <strong>{prixFormate(f.prix)}</strong>
+                </td>
+              ))}
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">{dateVerification()}</p>
+      {prixAConfirmer(code) && (
+        <p>
+          <Signalement texte={`${p.formules} : ${t.commun.signalements.prix}. ${t.commun.signalements.prix_detail}`} />
+        </p>
+      )}
+    </div>
+  )
+}
+
+<style>
+  .formules {
+    display: grid;
+    gap: 8px;
+  }
+  .formules table {
+    min-width: 560px;
+  }
+  .formules__prix td {
+    font-size: 16px;
+  }
+</style>

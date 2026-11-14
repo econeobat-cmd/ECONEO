@@ -1,0 +1,240 @@
+---
+// Expertise et méthode (libellé PROVISOIRE, I23 : la décision dit « Expertise / Méthode »).
+import BaseLayout from '../components/layout/BaseLayout.astro';
+import { lien, SITE } from '../config/site';
+import t from '../i18n';
+import { marquer } from '../lib/texte';
+
+const x = t.expertise;
+---
+
+<BaseLayout titre={t.seo.expertise.titre} description={t.seo.expertise.description}>
+  <div class="conteneur">
+    <header class="entete-page">
+      <h1 class="d1">{x.d1}</h1>
+      <p class="d2">{x.d2}</p>
+    </header>
+
+    <div class="deux-colonnes section">
+      <section aria-labelledby="presentation" class="bloc">
+        <h2 id="presentation" class="d3">{x.presentation_titre}</h2>
+        <p class="txt">{x.presentation}</p>
+      </section>
+      <section aria-labelledby="parcours" class="bloc">
+        <h2 id="parcours" class="d3">{x.parcours_titre}</h2>
+        <p class="txt">{x.parcours}</p>
+      </section>
+    </div>
+
+    <section class="section" aria-labelledby="methode">
+      <h2 id="methode" class="d2 titre-section">{x.methode_titre}</h2>
+      <ol role="list" class="etapes-cadre">
+        {
+          x.methode.map((etape, i) => (
+            <li>
+              <span class="num etapes-cadre__num">{i + 1}</span>
+              <h3 class="d3">{etape.titre}</h3>
+              <p>{etape.texte}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section class="section bloc" aria-labelledby="corrections">
+      <h2 id="corrections" class="d2 titre-section">{x.corrections_titre}</h2>
+      <p class="txt">{x.corrections}</p>
+      <div class="tableau-conteneur">
+        <table class="tableau tableau--deux">
+          <thead>
+            <tr>
+              <th scope="col">{x.corrections_tableau.col_demande}</th>
+              <th scope="col">{x.corrections_tableau.col_traitement}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              x.corrections_tableau.lignes.map(([demande, traitement]) => (
+                <tr>
+                  <td>{demande}</td>
+                  <td>{traitement}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="deux-colonnes section">
+      <section class="bloc" aria-labelledby="formats">
+        <h2 id="formats" class="d3">{x.formats_titre}</h2>
+        <div class="tableau-conteneur">
+          <table class="tableau">
+            <thead>
+              <tr>
+                <th scope="col">{x.formats_tableau.col_format}</th>
+                <th scope="col">{x.formats_tableau.col_contenu}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                x.formats_tableau.lignes.map(([format, contenu]) => (
+                  <tr>
+                    <td class="num format">{format}</td>
+                    <td>{contenu}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="bloc" aria-labelledby="engagements">
+        <h2 id="engagements" class="d3">{x.engagements_titre}</h2>
+        <p class="txt">{x.engagements}</p>
+      </section>
+    </div>
+
+    <section class="section etudes" id="etudes" aria-labelledby="etudes-titre">
+      <h2 id="etudes-titre" class="d2 titre-section">{x.etudes.d2}</h2>
+      <p class="txt">{x.etudes.texte}</p>
+      <div>
+        <h3 class="lab">{x.etudes.competences_label}</h3>
+        <ul role="list" class="competences">
+          {x.etudes.competences.map((c) => <li>{c}</li>)}
+        </ul>
+      </div>
+      <ul role="list" class="travaux">
+        {
+          x.etudes.travaux.map((tr) => (
+            <li class="travail">
+              <h3 class="d3">{tr.titre}</h3>
+              {tr.lignes.map((l) => (
+                <p set:html={marquer(l)} />
+              ))}
+              <p class="note" set:html={marquer(tr.cadre)} />
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="section bloc fiverr" aria-labelledby="fiverr">
+      <h2 id="fiverr" class="d3">{x.fiverr_titre}</h2>
+      <p class="txt">{x.fiverr}</p>
+      <p>
+        <a href={SITE.fiverrProfil} rel="noopener" target="_blank" class="lien-fort">
+          {x.fiverr_lien}<span class="sr-only"> {t.commun.nouvel_onglet}</span>
+        </a>
+      </p>
+    </section>
+
+    <section class="section appel" aria-labelledby="appel-expertise">
+      <div>
+        <h2 id="appel-expertise" class="d2">{t.accueil.appel.d2}</h2>
+        <p>{t.accueil.appel.texte}</p>
+      </div>
+      <a href={lien('/demande/')} class="bouton bouton--principal">{t.commun.bouton_principal}</a>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .deux-colonnes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 48px;
+  }
+  .bloc {
+    display: grid;
+    gap: 12px;
+    align-content: start;
+  }
+  .titre-section {
+    margin-bottom: 8px;
+  }
+  .etapes-cadre {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border: var(--cadre);
+    margin-top: 16px;
+  }
+  .etapes-cadre li {
+    padding: 20px;
+    border-right: var(--filet);
+    display: grid;
+    gap: 8px;
+    align-content: start;
+  }
+  .etapes-cadre li:last-child {
+    border-right: 0;
+  }
+  .etapes-cadre__num {
+    font-size: 28px;
+  }
+  .etapes-cadre p {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .format {
+    font-size: 14px;
+    width: 72px;
+  }
+  .etudes {
+    display: grid;
+    gap: 16px;
+    scroll-margin-top: 24px;
+  }
+  .competences {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 6px;
+  }
+  .competences li {
+    border: var(--cadre-fin);
+    padding: 4px 10px;
+    font-size: 14px;
+  }
+  .travaux {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .travail {
+    border-top: var(--cadre);
+    padding-top: 12px;
+    display: grid;
+    gap: 6px;
+    align-content: start;
+    font-size: 16px;
+  }
+  .fiverr {
+    border-top: var(--filet);
+    padding-top: 24px;
+  }
+  @media (max-width: 860px) {
+    .etapes-cadre {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .etapes-cadre li:nth-child(2) {
+      border-right: 0;
+    }
+    .etapes-cadre li:nth-child(-n + 2) {
+      border-bottom: var(--filet);
+    }
+  }
+  @media (max-width: 480px) {
+    .etapes-cadre {
+      grid-template-columns: 1fr;
+    }
+    .etapes-cadre li {
+      border-right: 0;
+      border-bottom: var(--filet);
+    }
+    .etapes-cadre li:last-child {
+      border-bottom: 0;
+    }
+  }
+</style>

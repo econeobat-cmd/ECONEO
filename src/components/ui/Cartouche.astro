@@ -1,0 +1,53 @@
+---
+// Cartouche : grille de cellules, libellé LAB gris en haut, valeur noire dessous, séparées par des filets.
+import { marquer } from '../../lib/texte';
+
+interface Cellule {
+  label?: string;
+  valeur?: string;
+  /** Valeur en style NUM (numéros, indices). */
+  num?: boolean;
+}
+interface Props {
+  cellules: Cellule[];
+  /** Première cellule réservée au logo (slot "logo"). */
+  logo?: boolean;
+  class?: string;
+  colonnes?: string;
+}
+const { cellules, logo = false, class: classe, colonnes } = Astro.props;
+---
+
+<dl class:list={['cartouche', classe]} style={colonnes ? `grid-template-columns: ${colonnes}` : undefined}>
+  {
+    logo && (
+      <div class="cartouche__logo">
+        <slot name="logo" />
+      </div>
+    )
+  }
+  {
+    cellules.map((c) => (
+      <div>
+        {c.label && <dt class="lab">{c.label}</dt>}
+        <dd class:list={['valeur', { num: c.num }]} set:html={marquer(c.valeur)} />
+      </div>
+    ))
+  }
+</dl>
+
+<style>
+  .cartouche {
+    margin: 0;
+  }
+  dd {
+    margin: 2px 0 0;
+  }
+  .cartouche__logo {
+    display: flex;
+    align-items: center;
+  }
+  .valeur.num {
+    font-size: 15px;
+  }
+</style>

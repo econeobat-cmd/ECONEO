@@ -71,9 +71,6 @@ export const AUDIENCE = {
   active: (outil === 'cloudflare' || outil === 'goatcounter') && idAudience.length > 0,
 };
 
-/* ---------- Conservation des demandes ---------- */
-// PROVISOIRE (I15) : 3 ans après le dernier échange pour une demande sans suite.
-export const CONSERVATION_DEMANDES = '3 ans après le dernier échange pour une demande sans suite';
 
 /* ---------- Chemins ---------- */
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';

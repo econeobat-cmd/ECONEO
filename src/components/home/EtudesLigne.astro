@@ -1,0 +1,33 @@
+---
+// Ligne « Études et recherche » de l'accueil : pas de bouton de commande.
+import { lien } from '../../config/site';
+import t from '../../i18n';
+const e = t.accueil.etudes;
+---
+
+<div class="etudes-ligne">
+  <span class="lab">{e.lab}</span>
+  <p>{e.texte}</p>
+  <a href={lien('/expertise-methode/#etudes')} class="lien-fort">{e.lien}<span class="sr-only"> : {e.lab}</span></a>
+</div>
+
+<style>
+  .etudes-ligne {
+    display: grid;
+    grid-template-columns: 160px 1fr auto;
+    gap: 8px 24px;
+    align-items: baseline;
+    border-bottom: var(--filet);
+    padding: 16px 0;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .etudes-ligne a {
+    white-space: nowrap;
+  }
+  @media (max-width: 760px) {
+    .etudes-ligne {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

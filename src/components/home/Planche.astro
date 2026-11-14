@@ -1,0 +1,171 @@
+---
+// Variante A : extrait de plan avec repères numérotés (boutons, un repère actif à la fois).
+// Sans JavaScript, toutes les explications restent lisibles sous l'image.
+import ImagePlan from '../ui/ImagePlan.astro';
+import Signalement from '../ui/Signalement.astro';
+import t from '../../i18n';
+import { remplir } from '../../lib/texte';
+import type { Planche } from '../../lib/accueil';
+
+interface Props {
+  planche: Planche;
+}
+const { planche } = Astro.props;
+const p = t.accueil.planche;
+const c = planche.recadrage;
+const ratioImage = planche.image ? planche.image.height / planche.image.width : 1;
+// Recadrage mobile (PROVISOIRE, I22) : le calque image + repères est agrandi et décalé dans une fenêtre.
+const styleRecadrage = c
+  ? `--rec-ratio: ${(c.x1 - c.x0) / ((c.y1 - c.y0) * ratioImage)}; --rec-largeur: ${100 / (c.x1 - c.x0)}%; --rec-gauche: ${(-c.x0 / (c.x1 - c.x0)) * 100}%; --rec-haut: ${(-c.y0 / (c.y1 - c.y0)) * 100}%;`
+  : undefined;
+---
+
+<figure class="planche-fig" data-reperes>
+  <div class:list={['planche-fig__fenetre figure-plan', { 'planche-fig__fenetre--recadree': c }]} style={styleRecadrage}>
+    <div class="planche-fig__calque">
+      <ImagePlan image={planche.image} alt={planche.alt} sizes="(max-width: 860px) 100vw, 560px" largeurs={[480, 800, 1120]} chargement="eager" />
+      {
+        planche.reperes.map((r, i) => (
+          <button
+            type="button"
+            class="repere"
+            style={`left: ${r.x}%; top: ${r.y}%`}
+            aria-pressed={i === 0 ? 'true' : 'false'}
+            aria-label={remplir(p.aria_repere, { n: i + 1 })}
+            aria-describedby={`repere-texte-${i + 1}`}
+            data-repere={i}
+          >
+            {i + 1}
+          </button>
+        ))
+      }
+    </div>
+  </div>
+  <ol role="list" class="reperes-liste" aria-live="polite">
+    {
+      planche.reperes.map((r, i) => (
+        <li id={`repere-texte-${i + 1}`} class:list={['reperes-liste__item', { 'est-actif': i === 0 }]} data-repere-texte={i}>
+          <span class="num">{i + 1}</span>
+          <span>{r.texte}</span>
+        </li>
+      ))
+    }
+  </ol>
+  <figcaption class="legende">{planche.legende}</figcaption>
+  {planche.nonAutorisee && <Signalement texte={t.commun.signalements.repli_planche} />}
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-reperes]').forEach((racine) => {
+    racine.classList.add('reperes-actifs');
+    const boutons = [...racine.querySelectorAll<HTMLButtonElement>('[data-repere]')];
+    const textes = [...racine.querySelectorAll<HTMLElement>('[data-repere-texte]')];
+    const activer = (index: number) => {
+      boutons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === index)));
+      textes.forEach((txt, i) => txt.classList.toggle('est-actif', i === index));
+    };
+    boutons.forEach((b, i) => {
+      b.addEventListener('click', () => activer(i));
+      b.addEventListener('keydown', (ev) => {
+        // Flèches : passer d'un repère à l'autre
+        if (ev.key === 'ArrowRight' || ev.key === 'ArrowDown' || ev.key === 'ArrowLeft' || ev.key === 'ArrowUp') {
+          ev.preventDefault();
+          const pas = ev.key === 'ArrowRight' || ev.key === 'ArrowDown' ? 1 : -1;
+          const suivant = (i + pas + boutons.length) % boutons.length;
+          boutons[suivant].focus();
+          activer(suivant);
+        }
+      });
+    });
+  });
+</script>
+
+<style>
+  .planche-fig {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+  }
+  .planche-fig__fenetre {
+    position: relative;
+    overflow: hidden;
+  }
+  .planche-fig__calque {
+    position: relative;
+  }
+  .repere {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1.5px solid var(--enb-noir);
+    background: var(--enb-blanc);
+    color: var(--enb-noir);
+    font-weight: 800;
+    font-stretch: 125%;
+    font-size: 14px;
+    padding: 0;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: background-color var(--duree-courte), color var(--duree-courte);
+  }
+  /* Cible tactile étendue à 44 px sans agrandir le repère */
+  .repere::after {
+    content: '';
+    position: absolute;
+    inset: -7px;
+    border-radius: 50%;
+  }
+  .repere[aria-pressed='true'] {
+    background: var(--enb-noir);
+    color: var(--enb-blanc);
+  }
+  .repere:focus-visible {
+    background: var(--enb-jaune);
+    color: var(--enb-noir);
+  }
+  .reperes-liste {
+    display: grid;
+    gap: 6px;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .reperes-liste__item {
+    display: grid;
+    grid-template-columns: 18px 1fr;
+    gap: 6px;
+  }
+  .reperes-liste .num {
+    font-size: 14px;
+  }
+  :global(.reperes-actifs) .reperes-liste__item {
+    color: var(--enb-gris);
+    transition: color var(--duree-moyenne);
+  }
+  :global(.reperes-actifs) .reperes-liste__item.est-actif {
+    color: var(--enb-noir);
+    font-weight: 600;
+  }
+  @media (max-width: 640px) {
+    .repere {
+      width: 28px;
+      height: 28px;
+      font-size: 13px;
+    }
+    .repere::after {
+      inset: -8px;
+    }
+    .planche-fig__fenetre--recadree {
+      aspect-ratio: var(--rec-ratio);
+    }
+    .planche-fig__fenetre--recadree .planche-fig__calque {
+      position: absolute;
+      width: var(--rec-largeur);
+      left: var(--rec-gauche);
+      top: var(--rec-haut);
+    }
+  }
+</style>
