@@ -26,11 +26,11 @@ Date : 14/11/2026. Environnement : Windows 11, Node 26.13, Astro 7.4, Chrome (he
 | Formulaire non configuré | OPÉRATIONNEL | Bandeau et message, aucune confirmation |
 | Turnstile | **À CONFIGURER** | Clé de test Cloudflare en local, jeton reçu |
 | Mesure d'audience | **À CONFIGURER** | Emplacement prêt, désactivé |
-| Prix Fiverr | PROVISOIRE | « Prix à confirmer » visible hors production |
+| Prix Fiverr | OPÉRATIONNEL | Validés le 14/11/2026 |
 | Liens directs des offres Fiverr | À CONFIGURER | Lien vers le profil |
-| Mentions légales, confidentialité | PROVISOIRE | Structure complète, `[À FOURNIR]`, bandeau « Page non prête à publier » |
+| Mentions légales, confidentialité | PROVISOIRE | Renseignées le 14/11/2026 ; reste le téléphone de l'hébergeur |
 | Projets 01 et 02 | OPÉRATIONNEL | Accords confirmés par Yanis le 14/11/2026, publiés |
-| Images de coffrage (jaune) | PROVISOIRE | Visibles et signalées en local ; absentes du build de production (vérifié) |
+| Images de coffrage (jaune) | OPÉRATIONNEL | Publiées telles quelles (exception assumée par Yanis) |
 | Comparateur avant/après | NON TESTÉ en situation | Composant prêt, aucun couple d'images autorisé à afficher |
 | Plan du site, robots.txt, données structurées | OPÉRATIONNEL | `robots.txt` interdit l'indexation hors production |
 | Compatibilité GitHub Pages (`BASE_PATH`) | OPÉRATIONNEL | Build avec `/enb-site/` : liens, police et ressources corrects |

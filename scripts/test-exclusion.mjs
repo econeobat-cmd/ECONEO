@@ -32,7 +32,7 @@ function fichiers(dossier) {
 }
 
 // Fichiers et projets qui ne doivent pas être publiés tant que l'autorisation manque
-const interdits = ['plan_fondations', 'plan_ph-'];
+const interdits = []; // à compléter si un projet ou une image repasse en a-confirmer
 const signalements = ['signalement', 'PROVISOIRE', 'Non publiable', 'bandeau-etape', 'Prix à confirmer', 'clé de TEST'];
 const problemes = [];
 for (const f of fichiers(sortie)) {

@@ -23,7 +23,11 @@
 
 Node.js : version 22 ou plus récente (`NODE_VERSION=22` sur Cloudflare Pages).
 
-## Option 1 : Cloudflare Pages (recommandée, À CONFIRMER)
+## Choix retenu (14/11/2026) : GitHub Pages
+
+Compte `econeobat-cmd`, dépôt `ECONEO` : variables `SITE_URL=https://econeobat-cmd.github.io`, `BASE_PATH=/ECONEO/`, `PUBLIC_ANALYTICS=goatcounter`. **Rappel : le dépôt sera public**, mentions légales comprises (ton adresse y figure, comme sur le site lui-même). Création du dépôt et publication : sur ton accord explicite seulement.
+
+## Option 1 : Cloudflare Pages (non retenue)
 
 Le dépôt peut rester **privé**.
 

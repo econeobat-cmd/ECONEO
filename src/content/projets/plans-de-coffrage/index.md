@@ -18,22 +18,18 @@ equipe: Projet mené en binôme avec Gaspard Berge.
 problematique: "[À FOURNIR par Yanis.]"
 demarche: "[À FOURNIR par Yanis.]"
 vignette: plan_fondations.png
-# PROVISOIRE (I17) : les extraits contiennent des remplissages jaunes du dessin source ;
-# la charte interdit le jaune sur un dessin. Images exclues de la production jusqu'à une version sans remplissage.
+# Exception à la charte (jaune sur le dessin) assumée par Yanis le 14/11/2026 : extraits publiés tels quels.
 images:
   - src: plan_fondations.png
     legende: Plan de coffrage des fondations, extrait. Original au 1/50. Projet universitaire.
     alt: Extrait du plan de coffrage des fondations, semelles et longrines cotées.
-    autorisation: a-confirmer
-    note: Remplissages jaunes du dessin source, interdits par la charte ; version sans remplissage à fournir.
+    autorisation: confirmee
   - src: plan_ph-rdc.png
     legende: Plan de coffrage du plancher haut du RDC. Projet universitaire.
     alt: Plan de coffrage du plancher haut du rez-de-chaussée, poutres et dalles.
-    autorisation: a-confirmer
-    note: Mêmes réserves à vérifier (jaune).
+    autorisation: confirmee
   - src: plan_ph-r1.png
     legende: Plan de coffrage du plancher haut du R+1. Projet universitaire.
     alt: Plan de coffrage du plancher haut du premier étage, poutres et dalles.
-    autorisation: a-confirmer
-    note: Mêmes réserves à vérifier (jaune).
+    autorisation: confirmee
 ---

@@ -1,28 +1,71 @@
 {
-  "_statut": "Structure VALIDÉE. Contenu des mentions BLOQUANT pour la mise en ligne (D15, I2 à I5, I9). Confidentialité PROVISOIRE (I15). Remplacer chaque [À FOURNIR ...] par l'information confirmée.",
+  "_statut": "Mentions renseignées le 14/11/2026 (réponses de Yanis). Hébergeur : GitHub Pages.",
   "mentions": {
     "d1": "Mentions légales",
-    "maj": "[À FOURNIR : date de mise à jour]",
+    "maj": "Dernière mise à jour : 14/11/2026",
     "sections": [
       {
         "titre": "Éditeur du site",
         "lignes": [
-          ["Nom et prénom", "Yanis Noël"],
-          ["Mention", "[À FOURNIR : « entrepreneur individuel » ou « EI », selon l'immatriculation]"],
-          ["Adresse de domiciliation", "[À FOURNIR]"],
-          ["Courriel", "econeobat@gmail.com"],
-          ["Téléphone", "07 57 50 67 78"],
-          ["Immatriculation (RCS ou RNE)", "[À FOURNIR]"],
-          ["TVA intracommunautaire", "[À FOURNIR ou « non applicable »]"]
+          [
+            "Nom et prénom",
+            "Yanis Noël"
+          ],
+          [
+            "Mention",
+            "Entrepreneur individuel (EI)"
+          ],
+          [
+            "Adresse de domiciliation",
+            "1 impasse des Vents, 56140 Tréal"
+          ],
+          [
+            "Courriel",
+            "econeobat@gmail.com"
+          ],
+          [
+            "Téléphone",
+            "07 57 50 67 78"
+          ],
+          [
+            "Immatriculation (RCS ou RNE)",
+            "SIREN 204 568 987 (Registre national des entreprises)"
+          ],
+          [
+            "TVA intracommunautaire",
+            "TVA non applicable, article 293 B du CGI"
+          ]
         ]
       },
       {
         "titre": "Directeur de la publication",
-        "lignes": [["Nom", "Yanis Noël [À CONFIRMER]"]]
+        "lignes": [
+          [
+            "Nom",
+            "Yanis Noël"
+          ]
+        ]
       },
       {
         "titre": "Hébergeur",
-        "lignes": [["Hébergeur", "[À FOURNIR selon l'hébergeur retenu : raison sociale, adresse, téléphone, recopiés depuis son site officiel]"]]
+        "lignes": [
+          [
+            "Hébergeur",
+            "GitHub, Inc. (service GitHub Pages)"
+          ],
+          [
+            "Adresse",
+            "88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis"
+          ],
+          [
+            "Téléphone",
+            "[À FOURNIR : téléphone de GitHub, Inc., recopié depuis son site officiel]"
+          ],
+          [
+            "Site",
+            "https://github.com"
+          ]
+        ]
       },
       {
         "titre": "Propriété intellectuelle",
@@ -37,20 +80,38 @@
   "confidentialite": {
     "d1": "Confidentialité",
     "sections": [
-      { "titre": "Données collectées", "texte": "Celles du formulaire de demande (et les fichiers joints)." },
-      { "titre": "Finalité", "texte": "Répondre à votre demande et, si elle aboutit, réaliser la mission." },
-      { "titre": "Destinataire", "texte": "Yanis Noël (EconeoBat) uniquement. Stockage : compte Google d'ENB (Gmail, Google Sheets, Google Drive)." },
-      { "titre": "Durée de conservation", "texte": "[À CONFIRMER : 3 ans après le dernier échange pour une demande sans suite (proposition)]" },
+      {
+        "titre": "Données collectées",
+        "texte": "Celles du formulaire de demande (et les fichiers joints)."
+      },
+      {
+        "titre": "Finalité",
+        "texte": "Répondre à votre demande et, si elle aboutit, réaliser la mission."
+      },
+      {
+        "titre": "Destinataire",
+        "texte": "Yanis Noël (EconeoBat) uniquement. Stockage : compte Google d'ENB (Gmail, Google Sheets, Google Drive)."
+      },
+      {
+        "titre": "Durée de conservation",
+        "texte": "3 ans après le dernier échange pour une demande sans suite."
+      },
       {
         "titre": "Services tiers",
         "liste": [
           "Cloudflare Turnstile (protection contre les robots)",
-          "Outil de mesure d'audience sans cookie [À CONFIGURER : nom de l'outil]",
-          "Hébergeur [À FOURNIR]"
+          "GoatCounter (mesure d'audience sans cookie)",
+          "GitHub Pages (hébergement du site)"
         ]
       },
-      { "titre": "Cookies", "texte": "Aucun cookie de suivi. La fermeture de la pastille Fiverr est mémorisée dans votre navigateur (donnée technique locale, sans suivi)." },
-      { "titre": "Vos droits", "texte": "Accès, rectification, suppression, sur simple demande à econeobat@gmail.com." }
+      {
+        "titre": "Cookies",
+        "texte": "Aucun cookie de suivi. La fermeture de la pastille Fiverr est mémorisée dans votre navigateur (donnée technique locale, sans suivi)."
+      },
+      {
+        "titre": "Vos droits",
+        "texte": "Accès, rectification, suppression, sur simple demande à econeobat@gmail.com."
+      }
     ]
   }
 }
