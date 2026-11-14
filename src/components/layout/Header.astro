@@ -1,0 +1,96 @@
+---
+import Logo from '../ui/Logo.astro';
+import { lien } from '../../config/site';
+import t from '../../i18n';
+import navigation from '../../data/navigation.json';
+
+interface Props {
+  filet?: boolean;
+}
+const { filet = false } = Astro.props;
+const chemin = Astro.url.pathname;
+const actif = (href: string) => chemin.startsWith(lien(href));
+---
+
+<header class:list={['entete', { 'entete--filet': filet }]}>
+  <div class="conteneur entete__barre">
+    <a href={lien('/')} class="entete__logo" aria-label={t.commun.logo_alt}>
+      <Logo hauteur={28} />
+    </a>
+    <nav aria-label={t.commun.menu.navigation} class="entete__nav">
+      <ul role="list" class="entete__liens">
+        {
+          navigation.principale.map((item) => (
+            <li>
+              <a href={lien(item.href)} aria-current={actif(item.href) ? 'page' : undefined}>
+                {t.commun.menu[item.cle as keyof typeof t.commun.menu]}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a href={lien(navigation.action.href)} class="bouton bouton--principal entete__action" aria-current={actif(navigation.action.href) ? 'page' : undefined}>
+        {t.commun.bouton_principal}
+      </a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .entete__barre {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 24px;
+    padding-bottom: 16px;
+  }
+  .entete--filet {
+    border-bottom: var(--cadre);
+  }
+  .entete__logo {
+    display: block;
+    line-height: 0;
+    padding: 4px 0;
+  }
+  .entete__nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 24px;
+  }
+  .entete__liens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 24px;
+    font-size: 15px;
+    font-weight: 500;
+  }
+  .entete__liens a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--cible-min);
+    text-decoration: none;
+  }
+  .entete__liens a:hover,
+  .entete__liens a[aria-current='page'] {
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+  }
+  .entete__action {
+    font-size: 15px;
+    padding: 10px 16px;
+  }
+  @media (max-width: 640px) {
+    .entete__barre {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      padding-top: 16px;
+    }
+    .entete__liens {
+      gap: 0 20px;
+    }
+  }
+</style>

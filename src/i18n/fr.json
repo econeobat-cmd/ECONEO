@@ -1,0 +1,440 @@
+{
+  "_statut": "PROVISOIRE : textes du dossier 02_CONTENUS/textes_site.md, à valider par Yanis à l'usage. Délai de réponse : voir src/config/site.ts (DELAI_REPONSE).",
+  "commun": {
+    "langue": "fr",
+    "bouton_principal": "Demander une proposition",
+    "bouton_secondaire": "Voir les réalisations",
+    "aller_au_contenu": "Aller au contenu",
+    "logo_alt": "ENB, accueil",
+    "menu": {
+      "prestations": "Prestations",
+      "realisations": "Réalisations",
+      "expertise": "Expertise et méthode",
+      "ouvrir": "Menu",
+      "fermer": "Fermer le menu",
+      "navigation": "Navigation principale"
+    },
+    "pied": {
+      "navigation": "Contact et informations",
+      "fiverr": "Profil Fiverr",
+      "mentions": "Mentions légales",
+      "confidentialite": "Confidentialité",
+      "courriel_label": "Courriel",
+      "telephone_label": "Téléphone"
+    },
+    "pastille": {
+      "texte": "Aussi disponible sur Fiverr",
+      "fermer": "Fermer",
+      "fermer_aria": "Fermer la pastille Fiverr"
+    },
+    "cadres": {
+      "mission-client": "Mission client",
+      "projet-anonymise": "Projet professionnel anonymisé",
+      "formation-personnel": "Travail de formation"
+    },
+    "cadres_court": {
+      "mission-client": "Mission client",
+      "projet-anonymise": "Stage, anonymisé",
+      "formation-personnel": "Projet universitaire"
+    },
+    "nouvel_onglet": "(nouvel onglet)",
+    "signalements": {
+      "etape": "Version {etape} : les éléments provisoires sont signalés. Ces bandeaux n'apparaissent pas en production.",
+      "prix": "Prix à confirmer",
+      "prix_detail": "Prix PROVISOIRES (recommandés dans les documents des offres), à confirmer avec les prix publiés sur Fiverr.",
+      "projet_non_autorise": "Non publiable : autorisation écrite à réunir. Visible en local seulement, exclu de la production.",
+      "image_non_autorisee": "Image exclue de la production : {raison}",
+      "page_non_prete": "Page non prête à publier : des informations [À FOURNIR] restent à compléter.",
+      "repli_planche": "Image de remplacement utilisée en production tant que l'extrait Gablok n'est pas autorisé."
+    }
+  },
+  "seo": {
+    "accueil": {
+      "titre": "EconeoBat (ENB) : plans 2D AutoCAD et maquettes Revit",
+      "description": "Redessin de plans existants sous AutoCAD et maquettes architecturales Revit d'après vos documents. Périmètre écrit, document source contrôlé."
+    },
+    "prestations": {
+      "titre": "Prestations : redessin 2D et maquette Revit, ENB",
+      "description": "Formules standard sur Fiverr ou sur devis : livrables, formats, ce qui est inclus et ce qui ne l'est pas."
+    },
+    "realisations": {
+      "titre": "Réalisations, ENB",
+      "description": "Missions clients, travaux de stage et de formation, chacun avec son cadre."
+    },
+    "expertise": {
+      "titre": "Expertise et méthode, ENB",
+      "description": "Parcours, déroulé d'une mission, corrections, formats livrés, études et recherche."
+    },
+    "demande": {
+      "titre": "Demander une proposition, ENB",
+      "description": "Décrivez votre projet et joignez vos documents."
+    },
+    "merci": {
+      "titre": "Demande envoyée, ENB",
+      "description": "Votre demande de proposition est bien arrivée."
+    },
+    "mentions": {
+      "titre": "Mentions légales, ENB",
+      "description": "Éditeur du site, hébergeur et propriété intellectuelle."
+    },
+    "confidentialite": {
+      "titre": "Confidentialité, ENB",
+      "description": "Données du formulaire de demande, services tiers, conservation et droits."
+    },
+    "erreur404": {
+      "titre": "Page introuvable, ENB",
+      "description": "Cette page n'existe pas."
+    },
+    "projet_suffixe": ", ENB"
+  },
+  "accueil": {
+    "lab": "Plans 2D AutoCAD et maquettes Revit",
+    "d1": "Dessin technique et BIM",
+    "d2": "Plans 2D et maquettes Revit d'après vos documents. Périmètre écrit, ==document source contrôlé==.",
+    "texte": "Vous m'envoyez des plans papier, scannés, en PDF ou en DWG. Je les redessine sous AutoCAD ou je modélise le bâtiment sous Revit, avec un périmètre fixé par écrit avant de commencer.",
+    "prestations": {
+      "lab": "Prestations",
+      "d2": "Deux prestations, un périmètre écrit",
+      "fournissez": "Vous fournissez",
+      "recevez": "Vous recevez",
+      "pied": "Sur mesure : sur devis. Formules Fiverr : {prix}",
+      "lien_proposition": "Proposition",
+      "lien_fiverr": "Offre Fiverr",
+      "hors_perimetre": "Hors périmètre : calcul de structure, étude réglementaire, relevé sur site."
+    },
+    "realisations": {
+      "lab": "Réalisations",
+      "d2": "Chaque projet indique son cadre",
+      "toutes": "Toutes les réalisations",
+      "cadre": "Cadre",
+      "outil_statut": "Outil, statut"
+    },
+    "methode": {
+      "lab": "Expertise et méthode",
+      "d2": "Comment se passe une mission",
+      "etapes": [
+        "Vous m'envoyez vos documents.",
+        "Je les vérifie et je vous propose un périmètre écrit, avec délai et prix.",
+        "Je produis et je contrôle chaque planche avant envoi.",
+        "Vous relisez, je corrige selon les révisions prévues."
+      ]
+    },
+    "etudes": {
+      "lab": "Études et recherche",
+      "texte": "Confort thermique en climat tropical, simulation EnergyPlus, analyse de données. Travaux universitaires, présentés comme références de méthode.",
+      "lien": "En savoir plus"
+    },
+    "appel": {
+      "d2": "Des plans à reprendre ?",
+      "texte": "Décrivez votre projet et joignez vos documents."
+    },
+    "planche": {
+      "aria_repere": "Repère {n}",
+      "consigne": "Choisissez un repère pour lire son explication.",
+      "cartouche": {
+        "objet_label": "Objet",
+        "objet": "Accueil du site",
+        "planche_label": "Planche",
+        "planche": "A-01",
+        "indice_label": "Indice, date",
+        "indice": "A, 11/2026",
+        "reponse_label": "Réponse"
+      }
+    },
+    "registre": {
+      "aria": "Registre des prestations, réalisations et expertise",
+      "col_numero": "N°",
+      "col_designation": "Désignation",
+      "col_cadre": "Cadre, statut",
+      "groupe_prestations": "Prestations",
+      "groupe_realisations": "Réalisations",
+      "groupe_expertise": "Expertise",
+      "apercu_aria": "Aperçu de la ligne sélectionnée",
+      "consigne": "Survolez ou sélectionnez une ligne pour afficher son aperçu. Une seconde activation ouvre la page.",
+      "prestation_cadre": "Prestation",
+      "prestation_statut": "Sur devis ou formule Fiverr",
+      "energyplus_cadre": "Étude",
+      "energyplus_statut": "En développement",
+      "expertise_titre": "Méthode, parcours, études et recherche",
+      "expertise_cadre": "Présentation",
+      "expertise_statut": "Formation et références",
+      "expertise_fournissez": "Parcours",
+      "expertise_fournissez_texte": "Master 2 Génie civil, BUT Génie civil Construction durable, trois stages en entreprise générale de bâtiment.",
+      "expertise_recevez": "Méthode",
+      "expertise_recevez_texte": "Documents vérifiés, périmètre écrit, planches contrôlées avant envoi, corrections prévues.",
+      "expertise_lien": "Lire la présentation",
+      "demande_cadre": "Formulaire et documents",
+      "demande_texte": "Décrivez votre projet et joignez vos documents. Le périmètre et le prix sont fixés après lecture.",
+      "demande_lien": "Ouvrir le formulaire",
+      "projet_lien": "Ouvrir la fiche projet",
+      "prestation_lien": "Voir la prestation",
+      "energyplus_lien": "Voir les études et la recherche",
+      "termine": "Terminé"
+    },
+    "methode_b": {
+      "d2": "Comment se passe une mission",
+      "prefixe": "M"
+    }
+  },
+  "prestations": {
+    "d1": "Prestations",
+    "d2": "Deux prestations standard, commandables sur Fiverr ou sur devis, et le sur-mesure après lecture de vos documents.",
+    "commander_titre": "Commander",
+    "commander": "Les formules standard se commandent sur Fiverr. Pour un projet qui sort des formules, ou si vous préférez traiter en direct, demandez une proposition : le périmètre et le prix sont fixés après lecture de vos documents.",
+    "sommaire_aria": "Sur cette page",
+    "fournissez": "Vous fournissez",
+    "recevez": "Vous recevez",
+    "livrables": "Livrables",
+    "dessine": "Ce qui est dessiné",
+    "modelise": "Contenu de la maquette",
+    "non_inclus": "Non inclus par défaut",
+    "non_modelise": "Non modélisé",
+    "precision": "Précision",
+    "besoin": "Ce dont la maquette a besoin",
+    "formules": "Formules Fiverr",
+    "formule_col": "Formule",
+    "revisions": "Révisions",
+    "delai": "Délai",
+    "delai_valeur": "{n} jours",
+    "prix": "Prix",
+    "prix_valeur": "à partir de {prix} {devise}",
+    "verifie_le": "Prix vérifiés le {date}.",
+    "verifie_le_absent": "Date de vérification des prix : [À CONFIGURER]",
+    "sur_mesure": "Sur mesure",
+    "sur_mesure_prix": "Sur devis, après lecture de vos documents",
+    "bouton_proposition": "Demander une proposition",
+    "bouton_fiverr": "Voir l'offre sur Fiverr",
+    "lien_fiverr_profil": "Lien vers le profil en attendant le lien direct de l'offre (À CONFIGURER).",
+    "en_developpement": "En développement, non commandable",
+    "energyplus_lien_expertise": "Voir les études et la recherche",
+    "energyplus_lien_demande": "En parler",
+    "hors_perimetre_titre": "Hors périmètre",
+    "hors_perimetre": "Je dessine et je modélise ce que vos documents contiennent. Conception architecturale, calcul de structure, études de réseaux, vérification réglementaire, plans certifiés ou bons pour exécution, rendu photoréaliste relèvent d'un architecte, d'un bureau d'études ou d'un ingénieur.",
+    "faq_titre": "Questions fréquentes",
+    "faq": [
+      { "q": "Quels fichiers puis-je envoyer ?", "r": "PDF, DWG, DXF, scans, photos ou croquis cotés. Pour une maquette Revit, ajoutez les coupes ou les hauteurs d'étage." },
+      { "q": "Mes plans sont manuscrits ou anciens, est-ce possible ?", "r": "Oui, s'il y a des cotes ou une échelle fiable. Sinon, je vous indique ce qui manque avant de commencer." },
+      { "q": "Commander sur Fiverr ou en direct ?", "r": "Les formules standard sont commandables sur Fiverr, avec le paiement et les garanties de la plateforme. Les demandes hors formule passent par un devis direct." },
+      { "q": "Combien de corrections sont prévues ?", "r": "Le nombre de séries de corrections est fixé par la formule ou le devis. Une erreur de ma part est corrigée sans être décomptée." },
+      { "q": "Mes documents restent-ils confidentiels ?", "r": "Ils ne servent qu'à votre demande. Rien n'est publié sans votre accord écrit, et toujours sous forme anonymisée." },
+      { "q": "Dans quels délais ?", "r": "Le délai de chaque formule est indiqué ci-dessus ; pour le sur-mesure, il figure sur le devis." },
+      { "q": "Vérifiez-vous la conformité de mes plans ?", "r": "Non. Le redessin ne modifie pas la conception et ne vaut ni vérification réglementaire ni plan bon pour exécution." }
+    ],
+    "faq_statut": "PROVISOIRE : à compléter avec les questions réellement posées (I21)."
+  },
+  "realisations": {
+    "d1": "Réalisations",
+    "d2": "Des travaux réels, chacun avec son cadre.",
+    "texte": "Les missions clients sont publiées avec l'accord écrit du client et sous forme anonymisée. Les travaux de stage et de formation sont signalés comme tels : ce ne sont pas des commandes ENB, mais ils montrent la même méthode.",
+    "groupes": {
+      "mission-client": "Missions clients",
+      "projet-anonymise": "Projets professionnels anonymisés",
+      "formation-personnel": "Travaux de formation"
+    },
+    "groupe_vide": "Aucun projet publié dans ce cadre pour le moment.",
+    "sans_image": "Visuel à venir",
+    "fiche": {
+      "numero": "N°",
+      "cadre": "Cadre",
+      "outils": "Outils",
+      "annee": "Année",
+      "statut": "Statut",
+      "contexte": "Contexte",
+      "problematique": "Problématique",
+      "demarche": "Démarche",
+      "role": "Mon rôle",
+      "livrables": "Livrables",
+      "chiffres": "En chiffres",
+      "visuels": "Visuels",
+      "resultat": "Résultat",
+      "commentaire": "Commentaire",
+      "temps": "Temps passé",
+      "equipe": "Équipe",
+      "avant_apres": "Avant, après",
+      "avant": "Document source",
+      "apres": "Redessin",
+      "comparateur_aria": "Position du comparateur avant, après",
+      "demande_titre": "Un projet comparable ?",
+      "demande_texte": "Décrivez votre projet et joignez vos documents.",
+      "suivant": "Projet suivant",
+      "retour": "Toutes les réalisations",
+      "legende_cadre": "Cadre : {cadre}."
+    }
+  },
+  "expertise": {
+    "d1": "Expertise et méthode",
+    "d2": "Un renfort ponctuel en dessin AutoCAD et en maquette Revit, à partir de vos documents existants.",
+    "presentation_titre": "Présentation",
+    "presentation": "EconeoBat (ENB) prend en charge la partie production de vos dossiers : redessin de plans sous AutoCAD et modélisation architecturale sous Revit, à partir des documents que vous fournissez (plans d'architecte, relevés, PDF, scans ou croquis cotés). Je travaille d'abord pour les architectes, bureaux d'études et entreprises du bâtiment qui ont besoin de renfort sur une période chargée. Vous gardez la conception et les décisions techniques ; je livre des fichiers propres, organisés et prêts à être repris par vos équipes. Les particuliers qui disposent déjà de plans peuvent aussi faire appel à moi.",
+    "parcours_titre": "Qui réalise le travail",
+    "parcours": "Je m'appelle Yanis Noël. Je suis en Master 2 Génie civil à l'Université de La Réunion, après un BUT Génie civil Construction durable. J'ai fait trois stages en entreprise générale de bâtiment : un stage ouvrier et deux stages d'assistant conducteur de travaux. Je travaille en français et en anglais, pour La Réunion et à distance pour toute la France.",
+    "methode_titre": "Méthode",
+    "methode": [
+      { "titre": "Transmission", "texte": "Vous envoyez vos documents et décrivez votre besoin (vues ou niveaux, usage prévu, délai souhaité)." },
+      { "titre": "Lecture et devis", "texte": "Je vérifie l'échelle, les cotes et la lisibilité, je liste les points manquants et je vous adresse une offre écrite." },
+      { "titre": "Production", "texte": "Le travail démarre après votre accord. Les questions qui apparaissent en cours de route vous sont posées par écrit." },
+      { "titre": "Contrôle et livraison", "texte": "Vérification à l'échelle d'impression, puis livraison des fichiers prévus." }
+    ],
+    "corrections_titre": "Corrections",
+    "corrections": "Une erreur de ma part (oubli, mauvaise échelle) est corrigée sans être décomptée. Les ajustements qui restent dans le périmètre convenu sont couverts par les séries de corrections prévues : merci de regrouper vos remarques dans un seul envoi. Toute modification de conception, nouvelle vue ou nouveau document demande votre accord préalable et, si nécessaire, un complément de devis.",
+    "corrections_tableau": {
+      "col_demande": "Votre demande",
+      "col_traitement": "Traitement",
+      "lignes": [
+        ["Erreur de dessin de ma part", "Corrigée, non décomptée"],
+        ["Une cote, un texte ou une ouverture diffère de votre document", "Série de corrections incluse"],
+        ["Ajustement de présentation dans le cadre convenu", "Série de corrections incluse"],
+        ["Nouvelle vue, nouveau niveau, nouveau document", "Accord préalable et, si nécessaire, complément de devis"],
+        ["Déplacer un mur, ajouter une pièce, changer une ouverture", "Modification de conception : dessinée telle que vous la fournissez, après accord"]
+      ]
+    },
+    "formats_titre": "Formats livrés",
+    "formats_tableau": {
+      "col_format": "Format",
+      "col_contenu": "Contenu",
+      "lignes": [
+        ["DWG", "Dessin AutoCAD par calques, unités métriques, format AutoCAD 2018 sauf demande contraire"],
+        ["PDF", "Planches à l'échelle, A3 ou A2, avec cartouche ENB selon la formule"],
+        ["RVT", "Maquette Revit native, version 2024"],
+        ["IFC", "Format d'échange ouvert, si prévu"],
+        ["PNG", "Vues 3D exportées de la maquette"]
+      ]
+    },
+    "engagements_titre": "Engagements",
+    "engagements": "Vos documents ne servent qu'à votre demande. Le périmètre est écrit avant de commencer. Une incohérence du document source vous est signalée avant d'être dessinée. Si un délai annoncé ne peut pas être tenu, vous êtes prévenu avant l'échéance.",
+    "etudes": {
+      "d2": "Études et recherche",
+      "texte": "Pendant mes études, je travaille sur le confort thermique et la performance énergétique des bâtiments en climat tropical. Ces travaux universitaires ne sont pas des prestations commandables ; ils montrent une méthode : simulation sous EnergyPlus, traitement de données en Python, analyse de bases de données de confort.",
+      "competences_label": "Compétences",
+      "competences": ["Simulation thermique EnergyPlus", "Traitement de données en Python", "Analyse de bases de données de confort"],
+      "travaux": [
+        {
+          "titre": "Mémoire de Master 1",
+          "cadre": "Travail supervisé, laboratoire PIMENT, Université de La Réunion.",
+          "lignes": ["Titre : [À FOURNIR : titre exact]", "Résumé : [À FOURNIR : cinq lignes]"]
+        },
+        {
+          "titre": "Projet de fin d'études (2026-2027, en cours)",
+          "cadre": "Travail de groupe ; co-auteurs et encadrants : [À FOURNIR].",
+          "lignes": ["Analyse de la base ASHRAE Global Thermal Comfort Database II pour les climats tropicaux."]
+        },
+        {
+          "titre": "Offre en développement",
+          "cadre": "Non commandable.",
+          "lignes": ["Simulation thermique EnergyPlus."]
+        }
+      ]
+    },
+    "fiverr_titre": "Fiverr",
+    "fiverr": "Mes deux offres standard sont aussi sur Fiverr, où vous trouverez l'avis laissé par mon premier client : « Super travail et bonne communication. »",
+    "fiverr_lien": "Voir le profil Fiverr"
+  },
+  "demande": {
+    "d1": "Votre projet",
+    "d2": "Quelques informations et vos documents suffisent.",
+    "ensuite_titre": "Ce qui se passe ensuite",
+    "ensuite": [
+      "Je lis votre demande et vos documents.",
+      "Je vous réponds par courriel avec une proposition (périmètre, délai, prix) ou les questions qui me manquent.",
+      "Le travail commence après votre accord écrit."
+    ],
+    "documents_titre": "Documents utiles",
+    "documents": [
+      "Plans existants (PDF, DWG, scan ou photo)",
+      "Pour une maquette Revit, coupes ou hauteurs d'étage",
+      "Système constructif ou fournisseur imposé",
+      "Gabarit, cartouche ou charte de calques à respecter"
+    ],
+    "alternative_titre": "Vous préférez écrire ou appeler ?",
+    "fiverr_ligne": "Vous préférez commander une formule standard sur Fiverr ?",
+    "fiverr_lien": "Voir le profil Fiverr",
+    "formulaire": {
+      "aria": "Formulaire de demande de proposition",
+      "obligatoire": "Champs obligatoires",
+      "nom": "Nom",
+      "courriel": "Courriel",
+      "prestation": "Prestation",
+      "prestation_choix": "Choisissez une prestation",
+      "prestations": {
+        "2d": "Redessin de plans 2D",
+        "revit": "Maquette Revit",
+        "autre": "Autre ou je ne sais pas"
+      },
+      "description": "Décrivez votre projet",
+      "description_aide": "Type de bâtiment, vues ou niveaux à produire, usage prévu, délai souhaité.",
+      "compteur": "{n} / {max} caractères",
+      "documents": "Vos documents",
+      "documents_aide": "PDF, DWG, DXF, JPG ou PNG, 10 Mo au total. Au-delà, collez un lien Drive, WeTransfer ou Dropbox.",
+      "fichiers": "Fichiers",
+      "lien": "Lien de partage",
+      "lien_placeholder": "https://",
+      "fichiers_selection": "{n} fichier(s), {taille}",
+      "preciser": "Préciser ma demande",
+      "preciser_aide": "Facultatif",
+      "structure": "Structure",
+      "telephone": "Téléphone",
+      "profil": "Vous êtes",
+      "profil_choix": "Choisissez",
+      "profils": ["Particulier", "Artisan", "Architecte ou maître d'œuvre", "Bureau d'études", "Entreprise", "Autre"],
+      "volume": "Nombre de niveaux ou de vues",
+      "surface": "Surface approximative",
+      "surface_aide": "En m²",
+      "echeance": "Échéance souhaitée",
+      "formats": "Formats attendus",
+      "formats_liste": ["DWG", "PDF", "RVT", "IFC"],
+      "langue": "Langue des annotations",
+      "langues": ["Français", "Anglais"],
+      "canal": "Comment avez-vous connu ENB ?",
+      "consentement": "J'accepte que mes informations soient utilisées pour répondre à ma demande.",
+      "consentement_lien": "Confidentialité",
+      "consentement_court": "Consentement",
+      "piege": "Ne pas remplir ce champ",
+      "envoyer": "Envoyer ma demande",
+      "envoi_en_cours": "Envoi en cours…",
+      "turnstile_test": "Protection anti-robot : clé de TEST Cloudflare (aucune protection réelle).",
+      "erreurs": {
+        "titre": "Votre demande n'est pas complète :",
+        "obligatoire": "Ce champ est obligatoire.",
+        "courriel": "Adresse courriel invalide.",
+        "documents": "Ajoutez au moins un fichier ou un lien vers vos documents.",
+        "taille": "Fichiers trop lourds : 10 Mo au total. Utilisez un lien de partage.",
+        "type": "Type de fichier non accepté : PDF, DWG, DXF, JPG ou PNG.",
+        "longueur": "Texte trop long : {max} caractères au plus.",
+        "lien": "Lien invalide : il doit commencer par https://",
+        "trop_rapide": "Envoi trop rapide. Patientez quelques secondes, puis réessayez.",
+        "turnstile": "La vérification anti-robot n'a pas abouti. Réessayez dans un instant.",
+        "envoi": "Votre demande n'a pas pu être envoyée. Vos informations sont conservées : réessayez dans un instant, ou écrivez-moi à {courriel} ou au {telephone}."
+      },
+      "noscript_avant": "Le formulaire a besoin de JavaScript. Vous pouvez aussi écrire à",
+      "noscript_ou": "ou appeler le",
+      "non_configure": "Formulaire non configuré : aucune demande ne sera transmise.",
+      "non_configure_detail": "PUBLIC_FORM_ENDPOINT est vide. La validation fonctionne, mais aucun envoi n'est fait et aucune confirmation n'est affichée. Voir apps-script/README.md.",
+      "non_configure_resultat": "Formulaire non configuré : la demande est valide, mais rien n'a été transmis."
+    }
+  },
+  "merci": {
+    "d1": "Merci",
+    "d2": "Votre demande est bien arrivée.",
+    "reference": "Référence : {ref}.",
+    "reference_absente": "Référence : non disponible.",
+    "texte": "Je lis vos documents et je vous réponds par courriel.",
+    "oubli": "Si vous avez oublié un document, écrivez-moi à {courriel} en rappelant la référence.",
+    "recap_titre": "Récapitulatif",
+    "recap": {
+      "nom": "Nom",
+      "courriel": "Courriel",
+      "prestation": "Prestation",
+      "documents": "Documents"
+    },
+    "lien_realisations": "Voir les réalisations",
+    "lien_accueil": "Retour à l'accueil"
+  },
+  "erreur404": {
+    "d2": "Cette page n'existe pas.",
+    "accueil": "Accueil",
+    "demande": "Demander une proposition"
+  },
+  "legal": {
+    "maj": "Dernière mise à jour : {date}"
+  }
+}

@@ -1,0 +1,386 @@
+---
+// Formulaire de demande de proposition (principe VALIDÉ, mise en service À CONFIGURER).
+// Envoi vers Google Apps Script : voir src/scripts/formulaire.ts et apps-script/.
+// Aucun courriel n'est envoyé au visiteur, sous aucune forme.
+import { FORMULAIRE, SITE, lien, EST_PRODUCTION } from '../../config/site';
+import t from '../../i18n';
+import { remplir } from '../../lib/texte';
+
+const f = t.demande.formulaire;
+const e = f.erreurs;
+
+// Paramètres transmis au script client (aucun secret : uniquement des valeurs publiques).
+const parametres = {
+  endpoint: FORMULAIRE.endpoint,
+  configure: FORMULAIRE.configure,
+  tailleMax: FORMULAIRE.tailleMaxOctets,
+  dureeMin: FORMULAIRE.dureeMinMs,
+  descriptionMax: FORMULAIRE.descriptionMax,
+  extensions: FORMULAIRE.extensions,
+  delaiAttente: FORMULAIRE.delaiAttenteMs,
+  merci: lien('/demande/merci/'),
+  turnstile: Boolean(FORMULAIRE.turnstileCle),
+  messages: {
+    obligatoire: e.obligatoire,
+    courriel: e.courriel,
+    documents: e.documents,
+    taille: e.taille,
+    type: e.type,
+    longueur: remplir(e.longueur, { max: FORMULAIRE.descriptionMax }),
+    lien: e.lien,
+    trop_rapide: e.trop_rapide,
+    turnstile: e.turnstile,
+    envoi: remplir(e.envoi, { courriel: SITE.courriel, telephone: SITE.telephone }),
+    titre: e.titre,
+    non_configure_resultat: f.non_configure_resultat,
+    envoyer: f.envoyer,
+    envoi_en_cours: f.envoi_en_cours,
+    compteur: f.compteur,
+    fichiers_selection: f.fichiers_selection,
+  },
+  prestations: Object.keys(f.prestations),
+};
+const prestations = Object.entries(f.prestations) as [string, string][];
+---
+
+<form class="formulaire" data-formulaire novalidate aria-label={f.aria} data-parametres={JSON.stringify(parametres)}>
+  {
+    !FORMULAIRE.configure && (
+      <div class="signalement formulaire__non-configure" role="note">
+        <strong>{f.non_configure}</strong>
+        {!EST_PRODUCTION && <p class="note">{f.non_configure_detail}</p>}
+      </div>
+    )
+  }
+
+  <div class="formulaire__resume" data-resume tabindex="-1" hidden role="alert"></div>
+  <div class="formulaire__statut" data-statut role="status" aria-live="polite"></div>
+
+  <p class="note"><span aria-hidden="true">*</span> {f.obligatoire}</p>
+
+  <div class="champs-2">
+    <div class="champ">
+      <label for="f-nom">{f.nom} <span aria-hidden="true">*</span></label>
+      <input id="f-nom" name="nom" type="text" autocomplete="name" required maxlength="120" aria-describedby="f-nom-err" />
+      <p class="champ__erreur" id="f-nom-err" data-erreur-de="nom"></p>
+    </div>
+    <div class="champ">
+      <label for="f-courriel">{f.courriel} <span aria-hidden="true">*</span></label>
+      <input id="f-courriel" name="courriel" type="email" autocomplete="email" inputmode="email" required maxlength="200" aria-describedby="f-courriel-err" />
+      <p class="champ__erreur" id="f-courriel-err" data-erreur-de="courriel"></p>
+    </div>
+  </div>
+
+  <fieldset class="champ champ--groupe" aria-describedby="f-prestation-err">
+    <legend>{f.prestation} <span aria-hidden="true">*</span></legend>
+    <div class="choix">
+      {
+        prestations.map(([code, libelle]) => (
+          <label class="choix__option">
+            <input type="radio" name="prestation" value={code} required />
+            <span>{libelle}</span>
+          </label>
+        ))
+      }
+    </div>
+    <p class="champ__erreur" id="f-prestation-err" data-erreur-de="prestation"></p>
+  </fieldset>
+
+  <div class="champ">
+    <label for="f-description">{f.description} <span aria-hidden="true">*</span></label>
+    <p class="champ__aide" id="f-description-aide">{f.description_aide}</p>
+    <textarea
+      id="f-description"
+      name="description"
+      rows="6"
+      required
+      maxlength={FORMULAIRE.descriptionMax}
+      aria-describedby="f-description-aide f-description-compteur f-description-err"></textarea>
+    <p class="champ__compteur note" id="f-description-compteur" data-compteur aria-live="off">
+      {remplir(f.compteur, { n: 0, max: FORMULAIRE.descriptionMax })}
+    </p>
+    <p class="champ__erreur" id="f-description-err" data-erreur-de="description"></p>
+  </div>
+
+  <fieldset class="champ champ--groupe" aria-describedby="f-documents-aide f-documents-err">
+    <legend>{f.documents} <span aria-hidden="true">*</span></legend>
+    <p class="champ__aide" id="f-documents-aide">{f.documents_aide}</p>
+    <div class="champs-2">
+      <div class="champ">
+        <label for="f-fichiers">{f.fichiers}</label>
+        <input id="f-fichiers" name="fichiers" type="file" multiple accept={FORMULAIRE.extensions.join(',')} />
+        <p class="note" data-fichiers-info aria-live="polite"></p>
+      </div>
+      <div class="champ">
+        <label for="f-lien">{f.lien}</label>
+        <input id="f-lien" name="lien_documents" type="url" inputmode="url" placeholder={f.lien_placeholder} maxlength="500" />
+      </div>
+    </div>
+    <p class="champ__erreur" id="f-documents-err" data-erreur-de="documents"></p>
+  </fieldset>
+
+  <details class="formulaire__preciser">
+    <summary>{f.preciser} <span class="note">({f.preciser_aide})</span></summary>
+    <div class="formulaire__preciser-corps">
+      <div class="champs-2">
+        <div class="champ">
+          <label for="f-structure">{f.structure}</label>
+          <input id="f-structure" name="structure" type="text" autocomplete="organization" maxlength="160" />
+        </div>
+        <div class="champ">
+          <label for="f-telephone">{f.telephone}</label>
+          <input id="f-telephone" name="telephone" type="tel" autocomplete="tel" maxlength="40" />
+        </div>
+        <div class="champ">
+          <label for="f-profil">{f.profil}</label>
+          <select id="f-profil" name="profil">
+            <option value="">{f.profil_choix}</option>
+            {f.profils.map((p) => <option value={p}>{p}</option>)}
+          </select>
+        </div>
+        <div class="champ">
+          <label for="f-volume">{f.volume}</label>
+          <input id="f-volume" name="volume" type="text" maxlength="80" />
+        </div>
+        <div class="champ">
+          <label for="f-surface">{f.surface}</label>
+          <input id="f-surface" name="surface" type="text" inputmode="decimal" maxlength="40" aria-describedby="f-surface-aide" />
+          <p class="champ__aide" id="f-surface-aide">{f.surface_aide}</p>
+        </div>
+        <div class="champ">
+          <label for="f-echeance">{f.echeance}</label>
+          <input id="f-echeance" name="echeance" type="date" />
+        </div>
+      </div>
+      <fieldset class="champ champ--groupe">
+        <legend>{f.formats}</legend>
+        <div class="choix">
+          {
+            f.formats_liste.map((format) => (
+              <label class="choix__option">
+                <input type="checkbox" name="formats" value={format} />
+                <span>{format}</span>
+              </label>
+            ))
+          }
+        </div>
+      </fieldset>
+      <div class="champs-2">
+        <div class="champ">
+          <label for="f-langue">{f.langue}</label>
+          <select id="f-langue" name="langue">
+            {f.langues.map((l) => <option value={l}>{l}</option>)}
+          </select>
+        </div>
+        <div class="champ">
+          <label for="f-canal">{f.canal}</label>
+          <input id="f-canal" name="canal" type="text" maxlength="160" />
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <!-- Champ piège anti-robot : invisible pour les visiteurs -->
+  <div class="formulaire__piege" aria-hidden="true">
+    <label for="f-site">{f.piege}</label>
+    <input id="f-site" name="piege" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <div class="champ">
+    <label class="choix__option choix__option--consentement">
+      <input
+        type="checkbox"
+        id="f-consentement"
+        name="consentement"
+        value="oui"
+        required
+        data-libelle={f.consentement_court}
+        aria-describedby="f-consentement-err"
+      />
+      <span>
+        {f.consentement} <span aria-hidden="true">*</span>
+        <a href={lien('/confidentialite/')}>{f.consentement_lien}</a>
+      </span>
+    </label>
+    <p class="champ__erreur" id="f-consentement-err" data-erreur-de="consentement"></p>
+  </div>
+
+  {
+    FORMULAIRE.turnstileCle && (
+      <div class="formulaire__turnstile">
+        <div class="cf-turnstile" data-sitekey={FORMULAIRE.turnstileCle} data-language="fr" data-appearance="interaction-only" />
+        {FORMULAIRE.turnstileTest && <p class="signalement-ligne">{f.turnstile_test}</p>}
+      </div>
+    )
+  }
+
+  <div class="formulaire__envoi">
+    <button type="submit" class="bouton bouton--principal" data-envoyer>
+      <span data-envoyer-texte>{f.envoyer}</span>
+    </button>
+  </div>
+  <noscript>
+    <p class="signalement">
+      {f.noscript_avant} <a href={`mailto:${SITE.courriel}`}>{SITE.courriel}</a>
+      {f.noscript_ou} <a href={SITE.telephoneLien}>{SITE.telephone}</a>.
+    </p>
+  </noscript>
+</form>
+
+{FORMULAIRE.turnstileCle && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer />}
+
+<script>
+  import { initialiserFormulaire } from '../../scripts/formulaire';
+  document.querySelectorAll<HTMLFormElement>('[data-formulaire]').forEach(initialiserFormulaire);
+</script>
+
+<style>
+  .formulaire {
+    display: grid;
+    gap: 24px;
+  }
+  .champs-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px 24px;
+  }
+  .champ {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+  }
+  .champ--groupe {
+    border: 0;
+    margin: 0;
+    padding: 0;
+  }
+  .champ--groupe legend {
+    padding: 0;
+    margin-bottom: 6px;
+  }
+  .champ label,
+  .champ legend {
+    font-weight: 600;
+    font-size: 15px;
+  }
+  .champ input[type='text'],
+  .champ input[type='email'],
+  .champ input[type='tel'],
+  .champ input[type='url'],
+  .champ input[type='date'],
+  .champ input[type='file'],
+  .champ select,
+  .champ textarea {
+    width: 100%;
+    min-height: var(--cible-min);
+    padding: 10px 12px;
+    border: var(--cadre-fin);
+    border-radius: 0;
+    background: var(--enb-blanc);
+    font-size: 16px;
+  }
+  .champ input[type='file'] {
+    padding: 8px;
+  }
+  .champ textarea {
+    resize: vertical;
+    min-height: 140px;
+  }
+  .champ :is(input, select, textarea):focus-visible {
+    background: var(--enb-blanc);
+    outline: 3px solid var(--enb-jaune);
+    outline-offset: 0;
+    box-shadow: 0 0 0 1px var(--enb-noir);
+  }
+  .champ [aria-invalid='true'] {
+    border-width: 2px;
+  }
+  .champ__aide {
+    font-size: var(--note-taille);
+    color: var(--enb-gris);
+    line-height: 1.4;
+  }
+  .champ__erreur {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .champ__erreur:empty {
+    display: none;
+  }
+  .champ__erreur::before {
+    content: '! ';
+  }
+  .choix {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+  }
+  .choix__option {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 10px;
+    min-height: var(--cible-min);
+    padding-top: 10px;
+    font-weight: 400 !important;
+    cursor: pointer;
+  }
+  .choix__option input {
+    width: 20px;
+    height: 20px;
+    margin: 2px 0 0;
+    accent-color: var(--enb-noir);
+    flex: none;
+  }
+  .choix__option--consentement {
+    font-size: 15px;
+  }
+  .formulaire__preciser {
+    border-top: var(--filet);
+    border-bottom: var(--filet);
+  }
+  .formulaire__preciser summary {
+    cursor: pointer;
+    min-height: var(--cible-min);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+  }
+  .formulaire__preciser-corps {
+    display: grid;
+    gap: 16px;
+    padding: 8px 0 24px;
+  }
+  .formulaire__piege {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .formulaire__resume {
+    border: var(--cadre);
+    padding: 16px;
+  }
+  .formulaire__resume ul {
+    margin: 8px 0 0;
+    padding-left: 1.2em;
+  }
+  .formulaire__statut:empty {
+    display: none;
+  }
+  .formulaire__statut {
+    border: var(--cadre);
+    padding: 16px;
+    font-weight: 600;
+  }
+  .formulaire__turnstile {
+    display: grid;
+    gap: 8px;
+    justify-items: start;
+  }
+  .formulaire__envoi .bouton {
+    min-width: 240px;
+  }
+</style>

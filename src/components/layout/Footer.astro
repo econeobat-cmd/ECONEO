@@ -1,0 +1,76 @@
+---
+import Logo from '../ui/Logo.astro';
+import { SITE, lien } from '../../config/site';
+import t from '../../i18n';
+import navigation from '../../data/navigation.json';
+
+interface Props {
+  filet?: boolean;
+}
+const { filet = false } = Astro.props;
+---
+
+<footer class:list={['pied', { 'pied--filet': filet }]}>
+  <div class="conteneur pied__barre">
+    <a href={lien('/')} class="pied__logo" aria-label={t.commun.logo_alt}><Logo hauteur={24} /></a>
+    <nav aria-label={t.commun.pied.navigation}>
+      <ul role="list" class="pied__liens">
+        <li><a href={`mailto:${SITE.courriel}`}>{SITE.courriel}</a></li>
+        <li><a href={SITE.telephoneLien}>{SITE.telephone}</a></li>
+        <li>
+          <a href={SITE.fiverrProfil} rel="noopener" target="_blank">
+            {t.commun.pied.fiverr}<span class="sr-only"> {t.commun.nouvel_onglet}</span>
+          </a>
+        </li>
+        {
+          navigation.pied.map((item) => (
+            <li class="pied__secondaire">
+              <a href={lien(item.href)}>{t.commun.pied[item.cle as 'mentions' | 'confidentialite']}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+<style>
+  .pied {
+    margin-top: var(--section-espace);
+  }
+  .pied--filet {
+    border-top: var(--cadre);
+  }
+  .pied__barre {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 24px;
+    padding-top: 24px;
+    padding-bottom: 32px;
+  }
+  .pied__logo {
+    line-height: 0;
+    display: block;
+  }
+  .pied__liens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 24px;
+    font-size: 14px;
+  }
+  .pied__liens a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--cible-min);
+  }
+  .pied__secondaire a {
+    color: var(--enb-gris);
+  }
+  @media (max-width: 640px) {
+    .pied__liens {
+      gap: 0 16px;
+    }
+  }
+</style>

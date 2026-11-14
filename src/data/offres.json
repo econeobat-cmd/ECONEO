@@ -1,0 +1,38 @@
+{
+  "_source": "02_CONTENUS/prestations.md (documents B des offres Fiverr). Prix, délais et révisions PROVISOIRES : à remplacer par les valeurs réellement publiées sur Fiverr, puis passer statut_prix à \"VALIDE\" et renseigner verifie_le (AAAA-MM-JJ).",
+  "devise": "USD",
+  "verifie_le": null,
+  "prestations": {
+    "2d": {
+      "lien_fiverr": null,
+      "lien_fiverr_statut": "À CONFIGURER : lien direct de l'offre ; null = lien vers le profil",
+      "caracteristiques": [
+        { "libelle": "Vues", "valeurs": ["1", "jusqu'à 3", "jusqu'à 6"] },
+        { "libelle": "Surface cumulée max", "valeurs": ["120 m²", "240 m²", "300 m²"] },
+        { "libelle": "Livrables", "valeurs": ["DWG + PDF à l'échelle, sans cartouche", "DWG + planches PDF A3 ou A2 avec cartouche ENB", "DWG + jeu de planches numérotées + note de contrôle du document source"] }
+      ],
+      "formules": [
+        { "nom": "Basic", "prix": 60, "delai_jours": 5, "revisions": 1, "statut_prix": "PROVISOIRE" },
+        { "nom": "Standard", "prix": 190, "delai_jours": 7, "revisions": 2, "statut_prix": "PROVISOIRE" },
+        { "nom": "Premium", "prix": 400, "delai_jours": 12, "revisions": 3, "statut_prix": "PROVISOIRE" }
+      ]
+    },
+    "revit": {
+      "lien_fiverr": null,
+      "lien_fiverr_statut": "À CONFIGURER : lien direct de l'offre ; null = lien vers le profil",
+      "caracteristiques": [
+        { "libelle": "Niveaux", "valeurs": ["1", "jusqu'à 2", "jusqu'à 3"] },
+        { "libelle": "Surface cumulée max", "valeurs": ["80 m²", "180 m²", "300 m²"] },
+        { "libelle": "Toiture", "valeurs": ["terrasse, 1 ou 2 pans", "jusqu'à 4 pans simple", "plusieurs volumes de toit"] },
+        { "libelle": "Vues 3D (PNG)", "valeurs": ["1", "2", "4"] },
+        { "libelle": "Planches PDF", "valeurs": ["plan du niveau, sans cartouche", "plans des niveaux, 2 façades, 1 coupe, cartouche ENB", "plans des niveaux, plan de toiture, 4 façades, 2 coupes, cartouche ENB"] },
+        { "libelle": "Fichiers", "valeurs": ["RVT + PDF + PNG", "RVT + PDF + PNG", "RVT + IFC + PDF + PNG + note de contrôle"] }
+      ],
+      "formules": [
+        { "nom": "Basic", "prix": 100, "delai_jours": 5, "revisions": 1, "statut_prix": "PROVISOIRE" },
+        { "nom": "Standard", "prix": 290, "delai_jours": 8, "revisions": 2, "statut_prix": "PROVISOIRE" },
+        { "nom": "Premium", "prix": 550, "delai_jours": 14, "revisions": 3, "statut_prix": "PROVISOIRE" }
+      ]
+    }
+  }
+}

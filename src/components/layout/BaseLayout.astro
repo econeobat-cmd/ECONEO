@@ -1,0 +1,93 @@
+---
+// Gabarit commun à toutes les pages : métadonnées, en-tête, pied, pastille Fiverr, audience.
+import '../../styles/tokens.css';
+import '../../styles/base.css';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import FiverrBadge from './FiverrBadge.astro';
+import StatusBanner from './StatusBanner.astro';
+import Analytics from './Analytics.astro';
+import { SITE, lien, politiqueContenu, ETAPE } from '../../config/site';
+import t from '../../i18n';
+import imagePartage from '../../assets/logo/ENB_logo_principal_noir_h512.png';
+
+interface Props {
+  titre: string;
+  description: string;
+  /** Pastille Fiverr : absente des pages Demande et Confirmation (D21). */
+  pastille?: boolean;
+  /** Ne pas indexer (confirmation, 404). */
+  noindex?: boolean;
+  /** Filet noir sous l'en-tête (variante B de l'accueil). */
+  enteteFilet?: boolean;
+  /** Données structurées supplémentaires. */
+  jsonld?: Record<string, unknown>;
+}
+
+const { titre, description, pastille = true, noindex = false, enteteFilet = false, jsonld } = Astro.props;
+const canonique = new URL(Astro.url.pathname, Astro.site).href;
+const partage = new URL(imagePartage.src, Astro.site).href;
+const dev = import.meta.env.DEV;
+
+// Données structurées simples : sans adresse ni numéro légal tant qu'ils ne sont pas confirmés.
+const service = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: SITE.nomComplet,
+  url: new URL(lien('/'), Astro.site).href,
+  email: SITE.courriel,
+  telephone: '+33757506778',
+  areaServed: SITE.zone,
+  description: t.seo.accueil.description,
+};
+---
+
+<!doctype html>
+<html lang={t.commun.langue}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {!dev && <meta http-equiv="Content-Security-Policy" content={politiqueContenu()} />}
+    <title>{titre}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonique} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="icon" href={lien('/favicon.ico')} sizes="any" />
+    <link rel="icon" href={lien('/favicon/favicon-B.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={lien('/favicon/apple-touch-icon.png')} />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content={SITE.nomComplet} />
+    <meta property="og:title" content={titre} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonique} />
+    <meta property="og:image" content={partage} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="enb-etape" content={ETAPE} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonld ?? service)} />
+    <Analytics />
+  </head>
+  <body>
+    <a class="evitement" href="#contenu">{t.commun.aller_au_contenu}</a>
+    <StatusBanner />
+    <Header filet={enteteFilet} />
+    <main id="contenu" tabindex="-1">
+      <slot />
+    </main>
+    <Footer filet={enteteFilet} />
+    {pastille && <FiverrBadge />}
+  </body>
+</html>
+
+<style>
+  main:focus {
+    outline: none;
+  }
+  main {
+    display: block;
+    min-height: 50vh;
+  }
+</style>

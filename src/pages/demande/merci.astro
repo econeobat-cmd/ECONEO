@@ -1,0 +1,92 @@
+---
+// Confirmation : la page n'est atteinte qu'après une réponse { ok: true, ref } du script.
+// Elle ne promet aucun courriel de confirmation (aucun n'est envoyé au visiteur).
+import BaseLayout from '../../components/layout/BaseLayout.astro';
+import { SITE, DELAI_REPONSE, lien } from '../../config/site';
+import t from '../../i18n';
+import { remplir } from '../../lib/texte';
+
+const m = t.merci;
+const libellesPrestations = t.demande.formulaire.prestations;
+---
+
+<BaseLayout titre={t.seo.merci.titre} description={t.seo.merci.description} pastille={false} noindex>
+  <div class="conteneur">
+    <header class="entete-page">
+      <h1 class="d1">{m.d1}</h1>
+      <p class="d2">{m.d2}</p>
+    </header>
+
+    <div class="merci section" data-merci data-modele-ref={m.reference} data-prestations={JSON.stringify(libellesPrestations)}>
+      <p class="d3" data-ref>{m.reference_absente}</p>
+      <p class="txt">{m.texte} {DELAI_REPONSE.long}.</p>
+      <p class="txt">{remplir(m.oubli, { courriel: SITE.courriel })}</p>
+
+      <section class="recap" data-recap hidden aria-labelledby="recap-titre">
+        <h2 id="recap-titre" class="lab">{m.recap_titre}</h2>
+        <dl class="cartouche recap__grille">
+          <div><dt class="lab">{m.recap.nom}</dt><dd class="valeur" data-recap-champ="nom"></dd></div>
+          <div><dt class="lab">{m.recap.courriel}</dt><dd class="valeur" data-recap-champ="courriel"></dd></div>
+          <div><dt class="lab">{m.recap.prestation}</dt><dd class="valeur" data-recap-champ="prestation"></dd></div>
+          <div><dt class="lab">{m.recap.documents}</dt><dd class="valeur" data-recap-champ="documents"></dd></div>
+        </dl>
+      </section>
+
+      <div class="boutons">
+        <a href={lien('/realisations/')} class="bouton bouton--principal">{m.lien_realisations}</a>
+        <a href={lien('/')} class="bouton bouton--secondaire">{m.lien_accueil}</a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  const racine = document.querySelector<HTMLElement>('[data-merci]');
+  if (racine) {
+    const ref = new URLSearchParams(window.location.search).get('ref') || '';
+    const refValide = /^ENB-D-\d{4}-\d{3,}$/.test(ref);
+    const zoneRef = racine.querySelector<HTMLElement>('[data-ref]');
+    if (refValide && zoneRef) zoneRef.textContent = (racine.dataset.modeleRef || '').replace('{ref}', ref);
+
+    let recap: Record<string, unknown> | null = null;
+    try {
+      recap = JSON.parse(window.sessionStorage.getItem('enb-demande-recap') || 'null');
+    } catch {
+      recap = null;
+    }
+    if (recap && recap.ref === ref) {
+      const prestations = JSON.parse(racine.dataset.prestations || '{}');
+      const valeurs: Record<string, string> = {
+        nom: String(recap.nom || ''),
+        courriel: String(recap.courriel || ''),
+        prestation: prestations[String(recap.prestation)] || String(recap.prestation || ''),
+        documents: Array.isArray(recap.documents) ? recap.documents.join(', ') : '',
+      };
+      racine.querySelectorAll<HTMLElement>('[data-recap-champ]').forEach((zone) => {
+        zone.textContent = valeurs[zone.dataset.recapChamp || ''] || '';
+      });
+      racine.querySelector<HTMLElement>('[data-recap]')!.hidden = false;
+    }
+  }
+</script>
+
+<style>
+  .merci {
+    display: grid;
+    gap: 16px;
+    max-width: 880px;
+  }
+  .recap {
+    display: grid;
+    gap: 8px;
+    margin: 8px 0 16px;
+  }
+  .recap__grille {
+    border: var(--cadre-fin);
+    margin: 0;
+  }
+  .recap__grille dd {
+    margin: 4px 0 0;
+    overflow-wrap: anywhere;
+  }
+</style>

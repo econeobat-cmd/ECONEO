@@ -1,0 +1,25 @@
+---
+// Bandeau d'étape (local, preview). Jamais affiché en production.
+import { SIGNALER, ETAPE } from '../../config/site';
+import t from '../../i18n';
+import { remplir } from '../../lib/texte';
+---
+
+{
+  SIGNALER && (
+    <div class="bandeau-etape" role="note">
+      <div class="conteneur">{remplir(t.commun.signalements.etape, { etape: ETAPE })}</div>
+    </div>
+  )
+}
+
+<style>
+  .bandeau-etape {
+    background: var(--enb-fond-clair);
+    border-bottom: 1px dashed var(--enb-gris);
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--enb-gris);
+    padding: 6px 0;
+  }
+</style>

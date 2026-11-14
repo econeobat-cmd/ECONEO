@@ -1,0 +1,23 @@
+---
+// Logo dessiné ENB (fichier du kit, jamais recomposé en texte).
+// Version principale à partir de 24 px de haut ; en dessous, version petite taille.
+import principal from '../../assets/logo/ENB_logo_principal_noir.svg';
+import petit from '../../assets/logo/ENB_logo_petite-taille_noir.svg';
+
+interface Props {
+  hauteur?: number;
+  alt?: string;
+}
+const { hauteur = 28, alt = '' } = Astro.props;
+const source = hauteur >= 24 ? principal : petit;
+const largeur = Math.round((source.width / source.height) * hauteur);
+---
+
+<img src={source.src} width={largeur} height={hauteur} alt={alt} class="logo" decoding="async" />
+
+<style>
+  .logo {
+    height: auto;
+    max-width: none;
+  }
+</style>

@@ -1,0 +1,70 @@
+/* Jetons de style ENB pour l'écran.
+   Source : kit maître v1 (04_ASSETS/charte/enb.css et enb-web.css) et 01_DESIGN/design_tokens.md.
+   VALIDÉ : ne pas modifier couleurs, police ni règles du jaune. */
+
+@font-face {
+  font-family: 'Archivo';
+  src: url('../assets/fonts/archivo-variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Couleurs de marque */
+  --enb-noir: #111111;
+  --enb-blanc: #ffffff;
+  --enb-jaune: #ffe14d; /* surligneur fonctionnel, une fois par écran, jamais en bouton ni sur un dessin */
+  --enb-gris: #5f6368;
+  /* Neutres fonctionnels (jamais pour du texte) */
+  --enb-filet: #d5d8db;
+  --enb-fond-clair: #f2f3f4;
+
+  /* Typographie */
+  --enb-police: 'Archivo', Arial, sans-serif;
+  --d1-taille: 64px;
+  --d2-taille: 36px;
+  --d3-taille: 20px;
+  --lab-taille: 12px;
+  --txt-taille: 17px;
+  --note-taille: 14px;
+
+  /* Espacements (unité 8 px) */
+  --u: 8px;
+  --u-demi: 4px;
+  --contenu-max: 1200px;
+  --marge: 24px;
+  --ligne-max: 70ch;
+  --section-espace: 72px; /* PROVISOIRE : valeur des maquettes */
+
+  /* Traits */
+  --filet: 1px solid var(--enb-filet);
+  --cadre: 1.5px solid var(--enb-noir);
+  --cadre-fin: 1px solid var(--enb-noir);
+  --rayon: 0;
+
+  /* Interactions */
+  --cible-min: 44px;
+  --duree-courte: 150ms;
+  --duree-moyenne: 250ms;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --d1-taille: 36px;
+    --d2-taille: 26px;
+    --d3-taille: 18px;
+    --txt-taille: 16px;
+    --note-taille: 13px;
+    --section-espace: 48px;
+    --marge: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duree-courte: 0ms;
+    --duree-moyenne: 0ms;
+  }
+}

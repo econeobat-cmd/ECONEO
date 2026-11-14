@@ -1,0 +1,20 @@
+{
+  "name": "enb-site",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Site EconeoBat (ENB), V1",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check:links": "node scripts/check-links.mjs",
+    "check:publication": "node scripts/check-publication.mjs",
+    "test:formulaire": "node scripts/test-formulaire.mjs",
+    "mock:apps-script": "node scripts/mock-apps-script.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.5",
+    "astro": "^7.4.12"
+  }
+}

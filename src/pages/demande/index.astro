@@ -1,0 +1,115 @@
+---
+import BaseLayout from '../../components/layout/BaseLayout.astro';
+import RequestForm from '../../components/form/RequestForm.astro';
+import { SITE, DELAI_REPONSE } from '../../config/site';
+import t from '../../i18n';
+
+const d = t.demande;
+---
+
+<BaseLayout titre={t.seo.demande.titre} description={t.seo.demande.description} pastille={false}>
+  <div class="conteneur">
+    <header class="entete-page">
+      <h1 class="d1">{d.d1}</h1>
+      <p class="d2">{d.d2} {DELAI_REPONSE.long}.</p>
+    </header>
+
+    <div class="demande section">
+      <div class="demande__formulaire">
+        <RequestForm />
+      </div>
+
+      <aside class="demande__aside">
+        <section class="encadre" aria-labelledby="ensuite">
+          <h2 id="ensuite" class="d3">{d.ensuite_titre}</h2>
+          <ol role="list" class="etapes">
+            {
+              d.ensuite.map((etape, i) => (
+                <li>
+                  <span class="num">{i + 1}</span>
+                  <span>{etape}</span>
+                </li>
+              ))
+            }
+          </ol>
+          <p class="note">{DELAI_REPONSE.long}.</p>
+        </section>
+
+        <section class="encadre" aria-labelledby="documents-utiles">
+          <h2 id="documents-utiles" class="d3">{d.documents_titre}</h2>
+          <ul class="liste">
+            {d.documents.map((doc) => <li>{doc}</li>)}
+          </ul>
+        </section>
+
+        <section class="encadre encadre--leger" aria-labelledby="alternative">
+          <h2 id="alternative" class="d3">{d.alternative_titre}</h2>
+          <p><a href={`mailto:${SITE.courriel}`}>{SITE.courriel}</a></p>
+          <p><a href={SITE.telephoneLien}>{SITE.telephone}</a></p>
+          <p class="note fiverr-ligne">
+            {d.fiverr_ligne}
+            <a href={SITE.fiverrProfil} rel="noopener" target="_blank">{d.fiverr_lien}<span class="sr-only"> {t.commun.nouvel_onglet}</span></a>
+          </p>
+        </section>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .demande {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 48px;
+    align-items: start;
+  }
+  .demande__aside {
+    display: grid;
+    gap: 24px;
+    position: sticky;
+    top: 24px;
+  }
+  .encadre {
+    border: var(--cadre-fin);
+    padding: 20px;
+    display: grid;
+    gap: 12px;
+  }
+  .encadre--leger {
+    border-color: var(--enb-filet);
+  }
+  .etapes {
+    display: grid;
+    gap: 10px;
+  }
+  .etapes li {
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    gap: 8px;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  .etapes .num {
+    font-size: 15px;
+    padding-top: 2px;
+  }
+  .liste {
+    padding-left: 1.1em;
+    font-size: 15px;
+    line-height: 1.45;
+    display: grid;
+    gap: 6px;
+  }
+  .fiverr-ligne a {
+    color: var(--enb-noir);
+  }
+  @media (max-width: 960px) {
+    .demande {
+      grid-template-columns: 1fr;
+    }
+    .demande__aside {
+      position: static;
+      order: -1;
+    }
+  }
+</style>

@@ -1,0 +1,12 @@
+---
+// Emplacement unique de la mesure d'audience sans cookie (D18).
+// À CONFIRMER (outil) et À CONFIGURER (identifiant) : rien n'est chargé tant que PUBLIC_ANALYTICS
+// et PUBLIC_ANALYTICS_ID ne sont pas renseignés, et jamais hors production. Voir docs/INTEGRATIONS.md.
+import { AUDIENCE, EST_PRODUCTION } from '../../config/site';
+const actif = AUDIENCE.active && EST_PRODUCTION;
+const balise = JSON.stringify({ token: AUDIENCE.id });
+const compteur = `https://${AUDIENCE.id}.goatcounter.com/count`;
+---
+
+{actif && AUDIENCE.outil === 'cloudflare' && <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={balise} />}
+{actif && AUDIENCE.outil === 'goatcounter' && <script is:inline async src="https://gc.zgo.at/count.js" data-goatcounter={compteur} />}

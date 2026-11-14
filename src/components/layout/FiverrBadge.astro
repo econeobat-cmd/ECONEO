@@ -1,0 +1,106 @@
+---
+// Pastille Fiverr (D21) : discrète, refermable, fermeture mémorisée (localStorage, repli en mémoire).
+// Sans JavaScript : la pastille reste affichée, simple lien.
+import { SITE } from '../../config/site';
+import t from '../../i18n';
+---
+
+<aside class="pastille" data-pastille aria-label={t.commun.pastille.texte}>
+  <a href={SITE.fiverrProfil} rel="noopener" target="_blank" class="pastille__lien">
+    {t.commun.pastille.texte}<span class="sr-only"> {t.commun.nouvel_onglet}</span>
+  </a>
+  <button
+    type="button"
+    class="pastille__fermer"
+    data-pastille-fermer
+    aria-label={t.commun.pastille.fermer_aria}
+    title={t.commun.pastille.fermer}
+  >
+    <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false">
+      <path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.6" fill="none"></path>
+    </svg>
+  </button>
+</aside>
+
+<script>
+  const CLE = 'enb-pastille-fiverr-fermee';
+  let memoire = false; // repli si localStorage est indisponible
+  const lire = () => {
+    try {
+      return window.localStorage.getItem(CLE) === '1';
+    } catch {
+      return memoire;
+    }
+  };
+  const ecrire = () => {
+    memoire = true;
+    try {
+      window.localStorage.setItem(CLE, '1');
+    } catch {
+      /* stockage indisponible : la fermeture vaut pour la page en cours */
+    }
+  };
+  const pastille = document.querySelector<HTMLElement>('[data-pastille]');
+  if (pastille) {
+    if (lire()) pastille.hidden = true;
+    pastille.querySelector('[data-pastille-fermer]')?.addEventListener('click', () => {
+      ecrire();
+      pastille.hidden = true;
+      document.getElementById('contenu')?.focus({ preventScroll: true });
+    });
+  }
+</script>
+
+<style>
+  .pastille {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 50;
+    display: flex;
+    align-items: stretch;
+    background: var(--enb-blanc);
+    border: var(--cadre-fin);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .pastille[hidden] {
+    display: none;
+  }
+  .pastille__lien {
+    display: flex;
+    align-items: center;
+    padding: 0 14px;
+    min-height: var(--cible-min);
+    text-decoration: none;
+  }
+  .pastille__lien:hover {
+    text-decoration: underline;
+  }
+  .pastille__fermer {
+    width: var(--cible-min);
+    min-height: var(--cible-min);
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-left: var(--filet);
+    background: var(--enb-blanc);
+    cursor: pointer;
+    padding: 0;
+  }
+  .pastille__fermer:hover {
+    background: var(--enb-fond-clair);
+  }
+  @media (max-width: 640px) {
+    .pastille {
+      right: 8px;
+      bottom: 8px;
+      font-size: 13px;
+    }
+  }
+  @media print {
+    .pastille {
+      display: none;
+    }
+  }
+</style>

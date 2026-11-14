@@ -1,0 +1,47 @@
+# Dépendances et sorties
+node_modules/
+dist/
+.astro/
+
+# Secrets et configuration locale : jamais dans le dépôt
+.env
+.env.*
+!.env.example
+
+# Fichiers CAO, documents de gestion et données privées : jamais dans le dépôt
+*.dwg
+*.dxf
+*.rvt
+*.rfa
+*.rte
+*.ifc
+*.bak
+*.xlsx
+*.xls
+*.ods
+*.docx
+*.msg
+*.eml
+devis*/
+**/devis*
+ENB_SITE_WEB/
+
+# Système et éditeurs
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log
+npm-debug.log*
+
+# Captures de travail temporaires
+docs/captures/_tmp/
+
+# Configuration locale de l'outil Claude Code
+.claude/
+
+# Images de projets SANS autorisation écrite confirmée (I16) : présentes en local seulement, jamais dans le dépôt.
+# Retirer la ligne correspondante une fois l'accord écrit archivé (voir docs/INFORMATIONS_MANQUANTES.md).
+src/content/projets/maison-adaptation-gablok/*.png
+src/content/projets/reseaux-sous-dallage/*.png

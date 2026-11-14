@@ -1,0 +1,12 @@
+{
+  "principale": [
+    { "cle": "prestations", "href": "/prestations/" },
+    { "cle": "realisations", "href": "/realisations/" },
+    { "cle": "expertise", "href": "/expertise-methode/" }
+  ],
+  "action": { "href": "/demande/" },
+  "pied": [
+    { "cle": "mentions", "href": "/mentions-legales/" },
+    { "cle": "confidentialite", "href": "/confidentialite/" }
+  ]
+}
