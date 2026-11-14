@@ -30,7 +30,7 @@ Ordre : d'abord ce qui bloque la mise en ligne, puis le reste.
 
 | N° | Information | Statut | Où la saisir | Solution d'attente en V1 |
 |---|---|---|---|---|
-| I1 | Choix de la composition d'accueil (A ou B) | À CONFIRMER | variable `HOME_VARIANT` | `B` par défaut, sans valeur de décision ; comparaison sur `/apercu-accueil/a/` et `/b/` |
+| I1 | Choix de la composition d'accueil | VALIDÉ le 14/11/2026 : A | variable `HOME_VARIANT` (défaut `A`) | — |
 | I6 | Formulation du délai de 24 heures | À CONFIRMER | `src/config/site.ts` → `DELAI_REPONSE` (`long` et `court`) | « Réponse sous 24 heures » |
 | I8 | Liens directs des 2 offres Fiverr | À CONFIGURER | `src/data/offres.json` → `lien_fiverr` | Lien vers le profil |
 | I13 | Aucun courriel automatique au visiteur | VALIDÉ | — | Respecté (`Code.gs` : notification à ENB, brouillon jamais envoyé) |

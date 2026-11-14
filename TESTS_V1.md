@@ -16,7 +16,7 @@ Date : 14/11/2026. Environnement : Windows 11, Node 26.13, Astro 7.4, Chrome (he
 | Fonctionnalité | État | Précision |
 |---|---|---|
 | Toutes les pages de l'arborescence | OPÉRATIONNEL | 13 pages publiques + 2 pages de comparaison (hors production) + 404 |
-| Accueils A et B, choix par `HOME_VARIANT` | OPÉRATIONNEL / PROVISOIRE | Choix À CONFIRMER, `B` par défaut |
+| Accueils A et B, choix par `HOME_VARIANT` | OPÉRATIONNEL | A retenue par Yanis (14/11/2026), défaut `A` |
 | Repères numérotés (A) | OPÉRATIONNEL | Clic, clavier (Tab, flèches), toucher ; un seul repère actif |
 | Registre et aperçu (B) | OPÉRATIONNEL | Survol, focus, premier toucher, puis seconde activation pour ouvrir la page |
 | Pastille Fiverr | OPÉRATIONNEL | Fermeture mémorisée ; absente de Demande et de Merci |

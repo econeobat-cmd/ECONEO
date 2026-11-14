@@ -17,7 +17,6 @@
 
 | Choix | Où | Raison |
 |---|---|---|
-| `HOME_VARIANT=B` par défaut | `.env`, `src/config/site.ts` | Consigne du dossier ; aucune valeur de décision |
 | « Réponse sous 24 heures » | `src/config/site.ts` → `DELAI_REPONSE` | D11 |
 | Prix des formules = documents B, en USD, « à partir de » | `src/data/offres.json` | D9 |
 | Bouton « Voir l'offre sur Fiverr » vers le profil | `src/data/offres.json` → `lien_fiverr: null` | I8 |

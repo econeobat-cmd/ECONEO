@@ -14,8 +14,8 @@ export const EST_PRODUCTION = ETAPE === 'production';
 export const SIGNALER = !EST_PRODUCTION;
 
 /* ---------- Accueil ---------- */
-// À CONFIRMER : choix entre A (Planche) et B (Index). B par défaut, sans valeur de décision (PROVISOIRE).
-export const HOME_VARIANT: 'A' | 'B' = String(env.HOME_VARIANT || 'B').toUpperCase() === 'A' ? 'A' : 'B';
+// VALIDÉ par Yanis le 14/11/2026 : composition A (Planche). B reste disponible (HOME_VARIANT=B).
+export const HOME_VARIANT: 'A' | 'B' = String(env.HOME_VARIANT || 'A').toUpperCase() === 'B' ? 'B' : 'A';
 
 /* ---------- Identité et contacts (VALIDÉ) ---------- */
 export const SITE = {

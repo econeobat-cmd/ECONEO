@@ -38,8 +38,8 @@ Le site est alors visible sur http://localhost:4321.
 Les deux compositions sont construites. Le choix se fait par **un seul paramètre**, `HOME_VARIANT`, dans le fichier `.env` en local ou dans les variables de l'hébergeur :
 
 ```
-HOME_VARIANT=A   # Planche : cadre, extrait de plan, repères numérotés, cartouche
-HOME_VARIANT=B   # Index : registre numéroté et panneau d'aperçu (valeur par défaut, PROVISOIRE)
+HOME_VARIANT=A   # Planche : cadre, extrait de plan, repères, cartouche (VALIDÉE, par défaut)
+HOME_VARIANT=B   # Index : registre numéroté et panneau d'aperçu
 ```
 
 Pour comparer sans rien changer : **http://localhost:4321/apercu-accueil/a/** et **/apercu-accueil/b/**. Ces deux pages existent en local et en préproduction, jamais en production.
@@ -81,7 +81,7 @@ Voir `.env.example`. Le fichier `.env` n'est jamais commité.
 | Variable | Rôle | État V1 |
 |---|---|---|
 | `PUBLIC_STAGE` | `local`, `preview` ou `production`. Hors production, les éléments provisoires sont signalés. En production, le build échoue s'il reste un manque. | `local` |
-| `HOME_VARIANT` | `A` ou `B` | `B`, PROVISOIRE |
+| `HOME_VARIANT` | `A` ou `B` | `A`, VALIDÉ (14/11/2026) |
 | `SITE_URL` | Adresse publique | `https://econeobat.fr`, substitut À CONFIRMER |
 | `BASE_PATH` | `/`, ou `/nom-du-depot/` pour GitHub Pages sans domaine | `/` |
 | `PUBLIC_FORM_ENDPOINT` | URL de l'application web Apps Script | vide, À CONFIGURER |
