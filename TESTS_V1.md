@@ -66,7 +66,7 @@ Contrôle automatique (`npm run check:pages`, Chrome headless) sur 16 adresses �
 
 | Lien externe | Vérification | État |
 |---|---|---|
-| https://fr.fiverr.com/s/K33Z6ll | Présent dans le pied, la pastille, les prestations, l'expertise et la demande ; s'ouvre dans un nouvel onglet | OPÉRATIONNEL (adresse VALIDÉE ; non ouverte depuis l'outil de test) |
+| https://fr.fiverr.com/s/50A5Br1 | Présent dans le pied, la pastille, les prestations, l'expertise et la demande ; s'ouvre dans un nouvel onglet | OPÉRATIONNEL (adresse VALIDÉE ; non ouverte depuis l'outil de test) |
 | `mailto:econeobat@gmail.com` | Pied et Demande | OPÉRATIONNEL |
 | `tel:+33757506778` | Pied et Demande (affiché 07 57 50 67 78) | OPÉRATIONNEL |
 

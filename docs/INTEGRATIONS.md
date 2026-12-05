@@ -62,7 +62,7 @@ Cloudflare Web Analytics, avec un site sur Cloudflare Pages, peut aussi s'active
 
 ## 4. Fiverr
 
-- Profil : https://fr.fiverr.com/s/K33Z6ll (VALIDÉ), présent dans le pied de page, la pastille, Expertise et méthode et la page Demande.
+- Profil : https://fr.fiverr.com/s/50A5Br1 (VALIDÉ), présent dans le pied de page, la pastille, Expertise et méthode et la page Demande.
 - Liens directs des deux offres : **À CONFIGURER**, dans `src/data/offres.json`, champ `lien_fiverr` de chaque prestation. Tant qu'ils sont vides (`null`), le bouton « Voir l'offre sur Fiverr » mène au profil, avec un signalement hors production.
 - Aucun widget ni appel à Fiverr : de simples liens.
 

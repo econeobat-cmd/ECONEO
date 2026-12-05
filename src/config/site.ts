@@ -26,7 +26,7 @@ export const SITE = {
   courriel: 'econeobat@gmail.com', // VALIDÉ (D24)
   telephone: '07 57 50 67 78', // VALIDÉ (D23)
   telephoneLien: 'tel:+33757506778',
-  fiverrProfil: 'https://fr.fiverr.com/s/K33Z6ll', // VALIDÉ
+  fiverrProfil: 'https://fr.fiverr.com/s/50A5Br1', // VALIDÉ
   zone: ['La Réunion', 'France'],
   langue: 'fr',
 };
