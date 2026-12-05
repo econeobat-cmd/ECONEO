@@ -288,7 +288,13 @@
     "presentation_titre": "Présentation",
     "presentation": "EconeoBat (ENB) prend en charge la partie production de vos dossiers : redessin de plans sous AutoCAD et modélisation architecturale sous Revit, à partir des documents que vous fournissez (plans d'architecte, relevés, PDF, scans ou croquis cotés). Je travaille d'abord pour les architectes, bureaux d'études et entreprises du bâtiment qui ont besoin de renfort sur une période chargée. Vous gardez la conception et les décisions techniques ; je livre des fichiers propres, organisés et prêts à être repris par vos équipes. Les particuliers qui disposent déjà de plans peuvent aussi faire appel à moi.",
     "parcours_titre": "Qui réalise le travail",
-    "parcours": "Je m'appelle Yanis Noël. Je suis en Master 2 Génie civil à l'Université de La Réunion, après un BUT Génie civil Construction durable. J'ai fait trois stages en entreprise générale de bâtiment : un stage ouvrier et deux stages d'assistant conducteur de travaux. Je travaille en français et en anglais, pour La Réunion et à distance pour toute la France.",
+    "parcours": [
+      "Je m'appelle Yanis Noël. J'ai grandi en Bretagne et j'ai choisi le bâtiment au lycée, en terminale Architecture et Construction, après avoir commencé par l'informatique. À la même époque, j'ai réalisé mes deux premières commandes sur Fiverr : des maquettes 3D sous SketchUp, d'après des plans papier.",
+      "J'ai ensuite préparé un BUT Génie civil Construction durable à Saint-Nazaire, avec trois stages chez NGE Bâtiment. Le premier sur un chantier hospitalier à Nantes, avec une équipe de gros œuvre : coffrage, ferraillage, bétonnage. Les deux suivants comme assistant conducteur de travaux. Sur le dernier, un chantier de 75 logements, j'ai dessiné le plan des réseaux sous dallage et préparé sa mise en œuvre.",
+      "C'est là que j'ai compris ce qu'un plan doit dire aux équipes qui construisent.",
+      "Depuis 2025, je suis en master de génie civil à l'Université de La Réunion. J'y travaille sur le confort thermique en climat tropical.",
+      "J'ai lancé ENB en 2026 pour travailler sur de vrais projets en parallèle de mes études. Je redessine et je modélise des plans à partir de vos documents, avec la même règle qu'en stage : poser les questions avant de dessiner, et livrer des fichiers que d'autres peuvent reprendre sans me demander. Je travaille en français et en anglais, pour La Réunion et à distance pour toute la France."
+    ],
     "methode_titre": "Méthode",
     "methode": [
       {
@@ -397,11 +403,50 @@
             "Simulation thermique EnergyPlus."
           ]
         }
-      ]
+      ],
+      "diagnostic": "Je travaille à une méthode de diagnostic du confort d'été combinant mesures et simulation."
     },
     "fiverr_titre": "Fiverr",
     "fiverr": "Mes deux offres standard sont aussi sur Fiverr, où vous trouverez l'avis laissé par mon premier client : « Super travail et bonne communication. »",
-    "fiverr_lien": "Voir le profil Fiverr"
+    "fiverr_lien": "Voir le profil Fiverr",
+    "chronologie_titre": "Repères",
+    "chronologie": [
+      [
+        "Lycée",
+        "Bac STI2D, Architecture et Construction ; premières commandes SketchUp sur Fiverr"
+      ],
+      [
+        "2022-2025",
+        "BUT Génie civil Construction durable, IUT de Saint-Nazaire"
+      ],
+      [
+        "2023-2025",
+        "Trois stages chez NGE Bâtiment : ouvrier, puis assistant conducteur de travaux"
+      ],
+      [
+        "2025",
+        "Master Génie civil, Université de La Réunion"
+      ],
+      [
+        "2026",
+        "Lancement d'ENB ; première mission client (adaptation au système Gablok)"
+      ],
+      [
+        "2026-2027",
+        "Master 2 ; projet de fin d'études sur la base ASHRAE"
+      ]
+    ],
+    "convictions_titre": "Ce que je garde en tête",
+    "convictions": [
+      {
+        "citation": "« Si c'était chez moi, je ferais attention au moindre détail. »",
+        "texte": "Un plan clair, avec des consignes simples, sert à la fois ceux qui vont y vivre et ceux qui le construisent."
+      },
+      {
+        "citation": "« On ne construit pas deux fois le même bâtiment à deux endroits différents. »",
+        "texte": "Le climat, le site et l'usage changent ce qu'un bâtiment doit être. C'est ce que m'apprend mon travail sur le confort en climat tropical."
+      }
+    ]
   },
   "demande": {
     "d1": "Votre projet",

@@ -19,7 +19,7 @@ Ordre : d'abord ce qui bloque la mise en ligne, puis le reste. Mise à jour du 1
 | I12 | Déploiement Apps Script | FAIT et TESTÉ le 14/11/2026 : envoi complet depuis le site local (clés de test Turnstile), référence ENB-D-2026-001 reçue | `.env` (local) et variable GitHub `PUBLIC_FORM_ENDPOINT` | — |
 | I15 | Durée de conservation des demandes | VALIDÉ le 14/11/2026 | 3 ans | — |
 | I17 | Extraits de coffrage sans remplissage jaune | VALIDÉ le 14/11/2026 | Publiés tels quels (exception à la charte assumée) | — |
-| I18 | Textes des fiches projet | VALIDÉ le 14/11/2026, sauf le commentaire Gablok (À FOURNIR) | `src/content/projets/maison-adaptation-gablok/index.md` → `commentaire` | `[À FOURNIR]` |
+| I18 | Textes des fiches projet | VALIDÉ le 05/12/2026 (commentaire Gablok et temps de dessin repris du dossier de connaissance) | `src/content/projets/*/index.md` | — |
 | I19 | Titre et résumé du mémoire de M1 | VALIDÉ le 14/11/2026 (repris du mémoire) | `src/i18n/fr.json` → `expertise.etudes.travaux[0]` | — |
 | I20 | Co-auteurs et encadrants du PFE | VALIDÉ le 14/11/2026 (noms cités avec l'accord de Yanis) | `src/i18n/fr.json` → `expertise.etudes.travaux[1]` | — |
 
@@ -40,3 +40,7 @@ Ordre : d'abord ce qui bloque la mise en ligne, puis le reste. Mise à jour du 1
 | — | Temps passé par projet (facultatif) | À CONFIRMER | champ `temps_passe` d'un projet (absent = masqué) | Masqué |
 
 Une fois une information obtenue : la saisir à l'endroit indiqué, relancer `npm run check:publication`, puis reporter la date dans `ENB_SITE_WEB/03_TECHNIQUE/informations_a_confirmer.md`.
+
+## Mise à jour du 05/12/2026
+
+Recommandations R1 à R6, R9 et R10 du dossier de connaissance (v1) appliquées au site : parcours réécrit (NGE Bâtiment nommé, chantier et ville non nommés), repères chronologiques, bloc « Ce que je garde en tête », ligne sur le diagnostic du confort d'été, fiche réseaux enrichie, commentaire et temps de dessin Gablok, contrôle des mots bannis et des mentions de l'IA dans `check:publication` (catégorie « Rédaction »).

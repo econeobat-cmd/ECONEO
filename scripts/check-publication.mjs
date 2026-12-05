@@ -60,6 +60,32 @@ export function controler() {
     });
   }
 
+  // 1 bis. Règles de rédaction (dossier de connaissance, section 7) : mots bannis, aucune mention de l'IA.
+  const bannis = [
+    /\bexperts?\b/i,
+    /passionn[ée]/i,
+    /solutions? innovantes?/i,
+    /sur-mesure de qualité/i,
+    /accompagnement personnalisé/i,
+    /clés? en main/i,
+    /révolutionn/i,
+    /sublim/i,
+    /\bIA\b/,
+    /intelligence artificielle/i,
+    /propulsé par/i,
+  ];
+  for (const fichier of fichiers(join(racine, 'src', 'content'), ['.md']).concat(fichiers(join(racine, 'src', 'i18n'), ['.json']), fichiers(join(racine, 'src', 'data'), ['.json']))) {
+    readFileSync(fichier, 'utf8')
+      .split(/\r?\n/)
+      .forEach((ligne, i) => {
+        if (/^\s*#/.test(ligne) || /"_(statut|source)"\s*:/.test(ligne)) return;
+        for (const motif of bannis) {
+          const m = ligne.match(motif);
+          if (m) ajouter('Rédaction', `${relative(racine, fichier)}:${i + 1} mot à éviter « ${m[0]} »`);
+        }
+      });
+  }
+
   // 2. Prix Fiverr
   const offres = JSON.parse(readFileSync(join(racine, 'src', 'data', 'offres.json'), 'utf8'));
   for (const [code, prestation] of Object.entries(offres.prestations)) {

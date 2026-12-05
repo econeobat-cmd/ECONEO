@@ -27,7 +27,8 @@ livrables:
   - Fichier DWG source et notice de livraison
 chiffres: 7 planches, formats A2 et A3, détails au 1/5.
 resultat: "Dossier livré en 7 jours, pour un délai convenu de 8 à 10 jours ouvrables, sans demande de révision. Avis du client sur Fiverr : « Super travail et bonne communication. »"
-commentaire: "[À FOURNIR par Yanis : ce qui a été le plus délicat, ce qu'il ferait autrement. Cinq lignes au plus.]"
+commentaire: "Le plus délicat a été de s'adapter à une demande complexe : passer d'une construction traditionnelle à un système de blocs assemblés, en gardant les cotes, les implantations et les réseaux d'origine."
+temps_passe: Environ 20 heures de dessin.
 # D13 : temps passé facultatif, À CONFIRMER depuis le tableur ENB_Gestion. Absent = masqué.
 vignette: gablok_coupe-aa.png
 images:

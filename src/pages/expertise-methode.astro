@@ -22,7 +22,34 @@ const x = t.expertise;
       </section>
       <section aria-labelledby="parcours" class="bloc">
         <h2 id="parcours" class="d3">{x.parcours_titre}</h2>
-        <p class="txt">{x.parcours}</p>
+        {x.parcours.map((p) => <p class="txt">{p}</p>)}
+      </section>
+    </div>
+
+    <div class="deux-colonnes section">
+      <section class="bloc" aria-labelledby="reperes">
+        <h2 id="reperes" class="d3">{x.chronologie_titre}</h2>
+        <ol role="list" class="chronologie">
+          {
+            x.chronologie.map(([periode, etape]) => (
+              <li>
+                <span class="lab lab--noir">{periode}</span>
+                <span>{etape}</span>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+      <section class="bloc" aria-labelledby="convictions">
+        <h2 id="convictions" class="d3">{x.convictions_titre}</h2>
+        {
+          x.convictions.map((c) => (
+            <blockquote class="conviction">
+              <p class="conviction__citation">{c.citation}</p>
+              <p>{c.texte}</p>
+            </blockquote>
+          ))
+        }
       </section>
     </div>
 
@@ -99,6 +126,7 @@ const x = t.expertise;
     <section class="section etudes" id="etudes" aria-labelledby="etudes-titre">
       <h2 id="etudes-titre" class="d2 titre-section">{x.etudes.d2}</h2>
       <p class="txt">{x.etudes.texte}</p>
+      <p class="txt">{x.etudes.diagnostic}</p>
       <div>
         <h3 class="lab">{x.etudes.competences_label}</h3>
         <ul role="list" class="competences">
@@ -150,6 +178,33 @@ const x = t.expertise;
     display: grid;
     gap: 12px;
     align-content: start;
+  }
+  .chronologie {
+    border-top: var(--cadre);
+  }
+  .chronologie li {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: var(--filet);
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  .chronologie .lab {
+    padding-top: 2px;
+  }
+  .conviction {
+    margin: 0;
+    border-left: var(--cadre);
+    padding: 4px 0 4px 16px;
+    display: grid;
+    gap: 6px;
+  }
+  .conviction__citation {
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 1.3;
   }
   .titre-section {
     margin-bottom: 8px;
